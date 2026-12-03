@@ -1,0 +1,25 @@
+{
+  "corpus": "hawt_llama",
+  "sizes": {
+    "5": {
+      "nsgk_kernel": 0.916,
+      "ms_rank": 0.946
+    },
+    "10": {
+      "nsgk_kernel": 0.919,
+      "ms_rank": 0.945
+    },
+    "20": {
+      "nsgk_kernel": 0.919,
+      "ms_rank": 0.946
+    },
+    "40": {
+      "nsgk_kernel": 0.919,
+      "ms_rank": 0.946
+    },
+    "80": {
+      "nsgk_kernel": 0.918,
+      "ms_rank": 0.948
+    }
+  }
+}

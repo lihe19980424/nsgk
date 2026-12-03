@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Method & AUROC [95\% CI] & Paper AUROC & TPR@1\%FPR & FPR@1\% & TPR@5\%FPR & FPR@5\% \\
+\midrule
+NSGK-MultiScale (rank fusion) & 0.947 [0.931, 0.963] & 0.997 [0.991, 1.000] & 0.218 & 0.003 & 0.626 & 0.044 \\
+MultiScale (vote fusion) & 0.952 [0.935, 0.967] & 0.999 [0.996, 1.000] & 0.000 & 0.000 & 0.720 & 0.053 \\
+MultiScale (logistic) & 0.962 [0.948, 0.975] & 0.997 [0.992, 1.000] & 0.492 & 0.006 & 0.710 & 0.040 \\
+NSGK (reference kernel) & 0.919 [0.894, 0.942] & 0.984 [0.961, 0.999] & 0.084 & 0.009 & 0.377 & 0.050 \\
+Pooled-embedding kNN & 0.976 [0.964, 0.986] & 1.000 [0.999, 1.000] & 0.670 & 0.000 & 0.763 & 0.003 \\
+Pooled-embedding RBF-SVM & 0.998 [0.996, 0.999] & 1.000 [1.000, 1.000] & 0.944 & 0.000 & 0.981 & 0.016 \\
+Mean adjacent cosine & 0.846 [0.816, 0.877] & 0.938 [0.909, 0.965] & 0.115 & 0.006 & 0.302 & 0.034 \\
+Length/style only & 0.898 [0.869, 0.925] & 0.972 [0.941, 0.997] & 0.000 & 0.019 & 0.134 & 0.047 \\
+\bottomrule
+\end{tabular}
+}
+\caption{HAWT-Acad Llama-3 track: held-out AUROC, paper-level AUROC, and operating points at calibration FPR 1\% and 5\%, with the realized FPR on held-out humans.}
+\label{tab:hawt-llama}
+\end{table*}

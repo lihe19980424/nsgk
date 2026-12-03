@@ -1,0 +1,25 @@
+{
+  "corpus": "controlled",
+  "sizes": {
+    "5": {
+      "nsgk_kernel": 0.562,
+      "ms_rank": 0.58
+    },
+    "10": {
+      "nsgk_kernel": 0.498,
+      "ms_rank": 0.554
+    },
+    "20": {
+      "nsgk_kernel": 0.604,
+      "ms_rank": 0.636
+    },
+    "40": {
+      "nsgk_kernel": 0.568,
+      "ms_rank": 0.593
+    },
+    "80": {
+      "nsgk_kernel": 0.632,
+      "ms_rank": 0.648
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "corpus": "hawt_llama",
+  "papers": 107,
+  "n": 642,
+  "original_auc": 0.947,
+  "shuffled_query_auc": 0.945,
+  "shuffled_all_auc": 0.946
+}

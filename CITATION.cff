@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or the HAWT-Acad benchmark, please cite the paper."
+title: "Semantic Trajectory Spectra for AI-Generated Text Detection"
+authors:
+  - family-names: Li
+    given-names: He
+  - family-names: Chen
+    given-names: Xiaojun
+  - family-names: He
+    given-names: Jingcheng
+  - family-names: Zhao
+    given-names: Zhendong
+year: 2027
+type: conference-paper
+conference:
+  name: "AAAI Conference on Artificial Intelligence"
+  year: 2027

@@ -1,0 +1,671 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+
+% Additional packages used by this paper (not on the AAAI disallowed list)
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\usepackage{multirow}
+\graphicspath{{../}{./}}
+
+\newcommand{\compressvspace}{\vspace{-1\baselineskip}}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{0} %May be changed to 1 or 2 if section numbers are desired.
+
+% The file aaai2027.sty is the style file for AAAI Press
+% proceedings, working notes, and technical reports.
+%
+
+% Title
+
+% Your title must be in mixed case, not sentence case.
+% That means all verbs (including short verbs like be, is, using,and go),
+% nouns, adverbs, adjectives should be capitalized, including both words in hyphenated terms, while
+% articles, conjunctions, and prepositions are lower case unless they
+% directly follow a colon or long dash
+\title{Semantic Trajectory Spectra for AI-Generated Text Detection}
+\author{
+    %Authors
+    % All authors must be in the same font size and format.
+    He Li\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3},
+    Xiaojun Chen\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3}\thanks{Corresponding author.},
+    Jingcheng He\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3},
+    Zhendong Zhao\textsuperscript{\rm 1}\textsuperscript{\rm 2}
+}
+
+\affiliations{
+    %Afiliations
+    \textsuperscript{\rm 1}Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China\\
+    \textsuperscript{\rm 2}State Key Laboratory of Cyberspace Security Defense, Beijing, China\\
+    \textsuperscript{\rm 3}School of Cyber Security, University of Chinese Academy of Sciences, Beijing, China\\
+    % email address must be in roman text type, not monospace or sans serif
+    \{lihe2023, chenxiaojun, hejingcheng, zhaozhendong\}@iie.ac.cn
+%
+% See more examples next
+}
+
+%Example, Single Author, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\iffalse
+\title{My Publication Title --- Single Author}
+\author {
+    Author Name
+}
+\affiliations{
+    Affiliation\\
+    Affiliation Line 2\\
+    name@example.com
+}
+\fi
+
+\iffalse
+%Example, Multiple Authors, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\title{My Publication Title --- Multiple Authors}
+\author {
+    % Authors
+    First Author Name\textsuperscript{\rm 1,\rm 2}\equalcontrib,
+    Second Author Name\textsuperscript{\rm 2}\equalcontrib,
+    Third Author Name\textsuperscript{\rm 1}\corresponding
+}
+\affiliations {
+    % Affiliations
+    \textsuperscript{\rm 1}Affiliation 1\\
+    \textsuperscript{\rm 2}Affiliation 2\\
+    firstAuthor@affiliation1.com, secondAuthor@affilation2.com, thirdAuthor@affiliation1.com
+}
+\fi
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Most AI-text detectors depend on a particular scoring language model, repeated text perturbations, or supervised examples from the target domain.
+These dependencies make detection costly and brittle when generators, genres, or writing styles change.
+We propose the \textbf{Normalized Semantic Geometry Kernel (NSGK)}, a reference-calibrated detector that instead examines how meaning develops across a document.
+NSGK embeds each sentence, treats the resulting sequence as a trajectory in semantic space, measures changes of direction along that trajectory, and summarizes their global regularity with a Fourier spectrum.
+Local variance normalization and reference-relative entropy normalization reduce scale and domain effects, after which a kernel score compares a query with small human and machine calibration sets.
+NSGK requires neither source-model logits nor perturbed copies of the input.
+It optimizes no neural parameters, but it does use a small labeled development split to fix score directions and decision thresholds; we therefore call it \emph{reference-calibrated} rather than label-free.
+Across controlled and public benchmarks, the reference kernel reaches 75.4\% mean AUROC over nine domain--generator settings and 84.0\% AUROC on DetectRL Multi-Domain, and the multi-scale fusion raises these to 81.3\% and 92.4\%, while remaining substantially faster than perturbation-based detection.
+We also create HAWT-Acad, a new validation set of 509 English papers with 1,527 human sections and matched Llama-3 and writing-agent reconstructions, where the multi-scale variant obtains 0.947 AUROC (95\% CI 0.931--0.963) on held-out sections after removing a parser artifact, retains 0.76--0.90 under 1:1 word-count matching (0.89--0.94 inside length deciles), and remains below supervised baselines fitted on the same embeddings, a boundary we report explicitly.
+The results show that semantic-trajectory spectra provide useful but domain-dependent evidence; detector scores should support careful auditing, not automatic penalties or authorship accusations.
+\end{abstract}
+
+\begin{links}
+    \link{Code}{https://github.com/lihe19980424/nsgk}
+\end{links}
+
+% Uncomment the following to link to your code, datasets, an extended version or similar.
+% You must keep this block between (not within) the abstract and the main body of the paper.
+% Make sure that you do not de-anonymize yourself with these links.
+% \begin{links}
+%     \link{Code}{https://aaai.org/example/code}
+%     \link{Datasets}{https://aaai.org/example/datasets}
+%     \link{Extended version}{https://aaai.org/example/extended-version}
+% \end{links}
+
+\section{Introduction}
+
+Large language models (LLMs) can now produce fluent articles, reports, and scientific prose with little visible evidence of how the text was created.
+This has renewed interest in automatic AI-text detection, but the task is harder than separating polished from unpolished writing.
+A useful detector must recognize a generation process across topics, generators, and author populations without confusing unfamiliar human style with machine authorship.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{Figures/Motivation.pdf}
+\caption{Motivation diagram: The source of inspiration for the method.}
+\label{fig:motivation}
+
+\compressvspace
+\end{figure}
+
+Existing methods obtain evidence in three main ways, each with a practical limitation.
+Supervised classifiers learn surface and representation cues from labeled human--machine pairs, but their decision boundaries can change when the domain or generator differs from training~\cite{uchendu-etal-2021-turingbench-benchmark,OpenAI-D}.
+Zero-shot probability methods ask a separate language model how likely or well-ranked the observed tokens are~\cite{Likelihood,Entropy,LogRank,Binoculars}; their scores therefore depend on access to model logits and on how well the scoring model matches the unknown generator.
+Perturbation methods such as DetectGPT repeatedly rewrite or corrupt the input and compare likelihoods around it~\cite{DetectGPT,Fast-DetectGPT}.
+They can be effective, but repeated generation or scoring makes them expensive, and small implementation choices can materially change the result.
+Across these families, detectors may also exploit short-lived lexical or stylistic artifacts instead of properties that persist when wording changes.
+
+We explore a different source of evidence (Figure~\ref{fig:motivation}): the \emph{path taken by meaning} across a document.
+To make this idea concrete, embed every sentence as a point in a semantic vector space.
+Reading the document in order traces a trajectory from one point to the next.
+Two consecutive sentence-to-sentence movements may continue in a similar direction or turn sharply; we call this change of direction the trajectory's \emph{curvature}.
+A document therefore becomes a one-dimensional sequence of turning angles.
+Rather than judge a single transition, we use a Fourier transform to ask whether these turns repeat smoothly at a few frequencies or are distributed across many frequencies.
+This spectrum captures document-level organization while discarding the exact words and avoiding token probabilities.
+
+Based on this representation, we propose the \textbf{Normalized Semantic Geometry Kernel (NSGK)}.
+NSGK first normalizes local curvature variation so that a generally smooth or generally irregular domain does not dominate the score.
+It then expresses spectral entropy relative to a small human reference set and uses a kernel to compare the full normalized spectrum of a query with human and machine references.
+The method involves no neural parameter optimization: it fits no task-specific encoder or neural decision boundary, requires no source-generator access, and creates no perturbed copies of the query.
+It nevertheless uses labeled human and machine development examples to orient each feature, weight the spectrum, and set a decision threshold; we call this \emph{reference-calibrated} detection to distinguish it from both supervised fine-tuning and label-free zero-shot scoring.
+Its computation consists of one sentence-embedding pass followed by lightweight geometric and spectral operations.
+We also study a multi-scale variant that averages the same trajectory statistics over sentence, paragraph, token-window, and resampled trajectories and fuses them by weighted ranks anchored to the development split; this variant keeps no reference bank at scoring time and lets us separate the trajectory-spectrum hypothesis from the kernel's reference dependence.
+For continuity with the submitted version, NSGK names the detector family: \emph{NSGK-kernel} is the single-spectrum score above and \emph{NSGK-MultiScale} the rank-fusion variant used by default in the revision.
+
+The intuition is deliberately conditional rather than universal.
+Autoregressive generation often favors locally predictable continuations, which can yield smoother changes in semantic direction and more concentrated curvature spectra.
+Human writing may contain less regular transitions because it combines revision, long-range planning, and idiosyncratic choices.
+However, genre conventions, text length, and generator behavior can weaken or reverse this contrast.
+NSGK therefore treats semantic geometry as empirical evidence to calibrate, not as a theorem that all human and machine writing occupy separate regions.
+
+We evaluate this evidence under several levels of distribution shift.
+Controlled experiments span XSum, WritingPrompts, and ArXiv text generated by Claude, Gemini, and GPT-4; public tests cover M4, DetectRL, and RealDet.
+To evaluate this setting, we also create \textbf{HAWT-Acad}, a paired benchmark for AI-generated academic text.
+It contains 509 English papers across 13 fields, with matched introduction, method, and experiments sections reconstructed from idea cards by Llama-3-8B-Instruct and a writing-agent workflow.
+Paper-disjoint evaluation tests whether NSGK transfers to long, structured scholarly prose while generator and lexical-overlap analyses expose its limitations.
+
+The application carries significant fairness and reputational risks.
+In scholarly publishing, a false accusation may affect review, trigger a misconduct inquiry, or harm an author's standing~\cite{RADAR,RealDet}.
+Error rates can differ across disciplines, languages, non-native writing, and venue-specific styles.
+Our datasets and results are therefore intended to evaluate detector behavior, not to support automatic rejection or punishment.
+Editors, reviewers, and institutions should treat a score as uncertain screening evidence, combine it with provenance and human review, and give authors an opportunity to respond.
+
+\paragraph{Contributions.}
+\begin{itemize}
+    \item We introduce \textbf{NSGK}, a reference-calibrated detector that represents documents by normalized curvature spectra of sentence-embedding trajectories and compares them through a semantic geometry kernel; no neural parameters are optimized, but directions and thresholds come from a labeled development split. A multi-scale ranking variant tests the same trajectory statistics without a stored reference bank.
+    \item We provide a clear geometric formulation, a conditional spectral motivation, and extensive tests of accuracy, efficiency, perturbation robustness, input length, components, kernels, windows, and embedding models.
+    \item We create \textbf{HAWT-Acad}, a paired 509-paper academic set, and use it with controlled and public benchmarks to validate NSGK under paper-level splits and generator shift, including length-matched, low-false-positive, uncertainty, and reference-matched baseline controls.
+\end{itemize}
+
+
+\section{Related Work}
+
+\paragraph{Machine-generated text detection.}
+Prior detectors use supervised classifiers~\cite{uchendu-etal-2021-turingbench-benchmark,OpenAI-D}, zero-shot likelihood or perturbation-based scores~\cite{LogRank,DetectGPT,Fast-DetectGPT,Binoculars}, or generation-time watermarks~\cite{KGW}.
+Classifiers may shift across domains; probability-based methods require a scoring LM; perturbation methods add repeated inference; and watermarks must be inserted during generation.
+NSGK is a post-hoc detector like probability-based methods, but its input is a sequence of sentence embeddings rather than token probabilities.
+
+\paragraph{Representation and discourse cues.}
+Semantic representations can capture content and style beyond individual token statistics, but a pooled document embedding loses the order in which ideas develop.
+NSGK preserves this order by treating sentence embeddings as a trajectory.
+Its curvature signal describes local changes of semantic direction, while the frequency spectrum summarizes regularity over the complete document.
+This differs from static embedding classification because neither the sentence encoder nor a neural classifier is fine-tuned for the detection labels; the only supervision is a small labeled development split used to calibrate directions and thresholds.
+
+\paragraph{Benchmarks and evaluation protocols.}
+TuringBench, M4, and RAID study authorship and robustness across domains and generators~\cite{uchendu-etal-2021-turingbench-benchmark,M4,dugan-etal-2024-raid}; their machine text comes from open-ended prompting, rewriting, summarization, or continuation rather than \emph{structured reconstruction} of scholarly sections from a research brief.
+We use them as the primary evaluation and add HAWT-Acad as a focused stress test with three section types, idea-card-only generation, matched LLM/agent tracks, and paper-disjoint evaluation.
+LLM use in research also raises integrity and attribution concerns~\cite{thorp2023chatgpt,essays-Nature}; our set models a brief-to-section workflow, isolates the target text during generation, and treats source-induced overlap as a diagnostic rather than evidence of authorship.
+
+
+\section{Normalized Semantic Geometry Kernel}
+\label{sec:nsgk}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{Figures/Method.pdf}
+\caption{Semantic Trajectory Spectra for AI-Generated Text Detection.}
+\label{fig:method}
+
+\compressvspace
+\end{figure}
+
+NSGK tests whether the organization of semantic transitions contains authorship information.
+It converts a document into a fixed-length feature in four stages: sentence embedding, curvature measurement, spectral summarization, and reference-based kernel scoring.
+This section defines each quantity before using it.
+
+\subsection{Problem Setup}
+
+Let a document be an ordered sequence of sentences $T=(s_1,\ldots,s_N)$ and let $E(s_i)\in\mathbb{R}^d$ be a fixed sentence encoder.
+Given small, disjoint reference sets $H$ and $M$ of human and machine documents, respectively, the goal is to assign a real-valued score to a new document without updating $E$ or fitting a supervised classifier.
+The reference sets estimate how semantic geometry appears in the deployment domain; evaluation documents never enter them.
+
+\subsection{Semantic Trajectory and Curvature}
+
+Applying $E$ produces points $e_i=E(s_i)$ whose order forms the semantic trajectory $\mathcal{E}_T=(e_1,\ldots,e_N)$.
+The displacement $v_i=e_{i+1}-e_i$ is the semantic movement from sentence $i$ to sentence $i+1$.
+We measure the change of direction between two adjacent movements by
+\begin{equation}
+\kappa_i=\arccos\!\left(
+\frac{v_i\cdot v_{i+1}}
+{\max(\|v_i\|\,\|v_{i+1}\|,\epsilon)}
+\right),
+\quad i=1,\ldots,N-2,
+\end{equation}
+where $\epsilon$ prevents numerical instability.
+The ordered angles $\kappa=(\kappa_1,\ldots,\kappa_{N-2})$ form a curvature signal: small values continue in a similar semantic direction, whereas large values indicate sharper turns.
+
+\subsection{Local Normalization and Curvature Spectrum}
+
+Raw curvature scale can change with genre, sentence segmentation, and the embedding model.
+Local Variance Normalization (LVN) expresses each turn relative to neighboring turns:
+\begin{equation}
+\tilde{\kappa}_i=\frac{\kappa_i-\mu_i^{(w)}}{\sigma_i^{(w)}+\epsilon}.
+\end{equation}
+Here $\mu_i^{(w)}$ and $\sigma_i^{(w)}$ are the local mean and standard deviation in a window of width $w$.
+We then compute the magnitude of the discrete Fourier transform,
+\begin{equation}
+\tilde F_T(k)=\left|\operatorname{FFT}(\tilde\kappa)_k\right|,
+\end{equation}
+and retain at most $B$ bins after zero-padding or truncation.
+This gives every document a fixed-dimensional description of how rapidly its semantic direction changes.
+
+The normalized spectrum $p_k=\tilde F_T(k)/(\sum_j\tilde F_T(j)+\epsilon)$ has spectral entropy
+\begin{equation}
+S(T)=-\sum_k p_k\log(p_k+\epsilon).
+\end{equation}
+A concentrated spectrum has low entropy; a spectrum spread across many frequencies has high entropy.
+Relative Entropy Normalization (RelEnt) removes the location and scale observed in human references:
+\begin{equation}
+\hat S(T)=\frac{S(T)-\mu_S^{(H)}}{\sigma_S^{(H)}+\epsilon}.
+\end{equation}
+LVN addresses variation within a document, while RelEnt addresses variation across a domain.
+
+\subsection{Kernel Scoring}
+
+For two documents, NSGK combines the distance between their normalized spectra and their relative entropies:
+\begin{align}
+K_{\mathrm{NSGK}}(T_a,T_b)
+&=\exp\!\left\{-\frac{1}{\sigma^2}\left[
+\|\bar F_a-\bar F_b\|_2^2 \right.\right. \notag\\
+&\hspace{3.2em}\left.\left.{}
++\alpha\bigl(\hat S(T_a)-\hat S(T_b)\bigr)^2
+\right]\right\}.
+\end{align}
+where $\bar F$ is the unit-normalized fixed-length spectrum, $\alpha$ balances the entropy term, and $\sigma$ is the kernel bandwidth.
+Given calibration human references $H$ and machine references $M$, the detection score is
+\begin{align}
+\mathrm{score}(T)
+&=\frac{1}{|M|}\sum_{m\in M}K_{\mathrm{NSGK}}(T,m) \notag\\
+&\quad-\frac{1}{|H|}\sum_{h\in H}K_{\mathrm{NSGK}}(T,h).
+\end{align}
+Higher scores indicate greater similarity to machine references.
+The only quantities taken from labeled data are the reference documents that enter the kernel and the scalar decision threshold.
+
+\subsection{Multi-Scale Reference-Calibrated Extension}
+
+The kernel compares spectra at a single resolution.
+The revision also evaluates a variant that stores no reference bank at scoring time: for four trajectories (sentences, paragraphs, sliding 64-token windows, and a length-resampled 32-point sentence trajectory) we average ten path statistics---curvature moments, spectral entropy and shape, adjacent cosine, recurrence, step length, turn rate, and curvature outliers---into a ten-dimensional vector, so resolutions are combined rather than chosen.
+
+Given a labeled split $\mathcal{D}$ disjoint from the test papers, each feature $f_j$ gets a direction and a weight from its development AUROC,
+\begin{equation}
+\begin{aligned}
+d_j &= \operatorname{sign}\!\left(\mathrm{AUC}_{\mathcal{D}}(f_j)-\tfrac12\right),\\
+w_j &= \max\!\left(2\left|\mathrm{AUC}_{\mathcal{D}}(f_j)-\tfrac12\right|,\;0.05\right),
+\end{aligned}
+\end{equation}
+and a test document receives the percentile $r_j(T)=|\mathcal{D}|^{-1}\sum_{(x,y)\in\mathcal{D}}\mathbf{1}[d_j f_j(x)\leq d_j f_j(T)]$; the score is $s(T)=\sum_j w_j r_j(T)/\sum_j w_j$.
+Percentile anchoring makes a single threshold comparable across lengths.
+We call this \emph{reference-calibrated multi-scale ranking} (MultiScale) and report it beside the kernel: the kernel tests the trajectory-spectrum hypothesis directly, while MultiScale tests whether the same statistics suffice without a stored bank.
+
+\subsection{Why a Spectrum Can Help}
+
+The following observation motivates the representation without claiming universal human--machine separation.
+Let $p$ and $q$ be normalized curvature spectra with the same number of bins.
+If $p$ is more concentrated than $q$ in the majorization sense, Shannon entropy is Schur-concave and therefore $S(p)\leq S(q)$.
+Consequently, any generation process that produces a more regular curvature signal, and hence a more concentrated spectrum, will tend to have lower spectral entropy.
+Autoregressive local predictability is one possible cause of such regularity, but it is not sufficient to guarantee it for every model, human author, or domain.
+NSGK therefore retains the full spectrum and calibrates against in-domain references instead of classifying from entropy alone.
+
+\subsection{Implementation and Complexity}
+
+We use a frozen compositional-BERT sentence encoder, LVN window $w=2$, at most $B=64$ magnitude bins, $\alpha=0.25$, and RBF bandwidth $\sigma=1.0$ unless stated otherwise.
+Documents with fewer than four detected sentences repeat the final sentence until a minimal trajectory can be computed.
+The submitted protocol sampled up to 40 references per class from 402 HAWT-Acad calibration papers; the revision analyses on that benchmark use every reference section (804 per class) and reserve 402 sections per class for calibration, with the reference-size study covering smaller banks.
+Public benchmarks follow their disjoint reference split.
+For $N$ sentences, the non-embedding computation is $O(Nd+N\log N+B(|H|+|M|))$ and uses no scoring-LM forward passes or perturbation generation.
+
+\section{HAWT-Acad Dataset Construction}
+\label{sec:hawt-dataset}
+
+Existing benchmarks rarely model the reconstruction of full scholarly sections from a structured research brief.
+We therefore build HAWT-Acad to test detectors on long, specialized, and discourse-structured academic writing.
+The dataset contains 509 English open-access papers published from 2015--2022 across 13 scientific fields.
+Each paper contributes an introduction, method, and experiments section, yielding 1,527 human sections.
+
+\subsection{Collection and Paired Reconstruction}
+
+We extract target sections from papers with verifiable access terms using a role-aware parser and manual spot checks.
+For each paper, a structured idea card records the research problem, method, evaluation plan, contributions, and limitations while excluding the target section text and long source excerpts.
+The same card and requested section type are then given independently to Llama-3-8B-Instruct and a \texttt{gpt-5-codex} writing-agent workflow.
+The matched design holds research content fixed while varying the generation process, yielding 1,527 reconstructions per generator (3,054 AI sections).
+
+\subsection{Quality Control and Benchmark Design}
+
+Generated sections must meet minimum length, end completely, and contain no meta-reasoning or formatting artifacts; from 522 generation-ready papers, 509 yield accepted three-section sets from both generators (the other 13 lack a complete Llama triad).
+Lexical overlap is advisory metadata and does not filter benchmark membership.
+The released human text also inherits a parser placeholder (\texttt{[EQUATION]}) that marks dropped display formulas and appears in 75.3\% of human sections versus 0.1\% of machine sections; a presence test alone reaches 0.88 AUROC against the human class.
+All revision experiments remove this token from both versions and report the artifact separately, so no reported result can exploit it.
+
+We use three views: section detection on text alone (T1), type-aware detection on $(x,s)$ (T2), and idea-conditioned detection on $(c_p,x)$ (T3).
+The field-stratified paper split holds out 107 papers; among the 402 development papers, 268 supply references and 134 supply calibration documents, divided within each field, so every method sees the same partitions.
+The main evaluation uses the Llama track for T1, while T2--T3 and the agent track diagnose section-type, idea-conditioning, and generator effects.
+
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+We test four questions: separation across domains and generators, feature behavior, efficiency and robustness, and component contributions.
+All test examples are disjoint from the references.
+
+\subsection{Experimental Setup}
+
+\paragraph{General-domain evaluation.}
+Our controlled protocol pairs 4,800 human texts from XSum~\cite{XSum}, WritingPrompts~\cite{WritingPrompts}, and ArXiv with generated outputs from Claude-3.7 Sonnet, Gemini-2.0 Flash, and GPT-4 Turbo, using a disjoint 50/50 reference--evaluation split.
+The public protocol samples 2,000 balanced examples from each of M4~\cite{M4}, DetectRL Multi-LLM, DetectRL Multi-Domain~\cite{DetectRL}, and RealDet~\cite{RealDet}.
+
+\paragraph{Baselines and metrics.}
+The probability-based comparisons are zero-shot: likelihood~\cite{Likelihood}, entropy~\cite{Entropy}, log-rank~\cite{LogRank}, DetectGPT~\cite{DetectGPT}, FastDetectGPT~\cite{Fast-DetectGPT}, and Binoculars~\cite{Binoculars} (GPT-2-XL; Binoculars observer Qwen2.5-0.5B).
+We report AUROC for ranking quality and F1 or accuracy where a calibrated binary threshold is available.
+All AUROCs carry 95\% bootstrap intervals (1{,}000 resamples; resampling units are source papers on HAWT-Acad and documents on the public corpora), and we report held-out true-positive rates at thresholds that target 1\% and 5\% false positives on the calibration humans, together with the realized false-positive rate on held-out humans and Wilson intervals.
+
+\paragraph{Reference-matched baselines.}
+We add baselines sharing the frozen encoder, split, and calibration procedure: pooled sentence-embedding $k$-nearest neighbors ($k{=}5$, distance-weighted), an RBF-kernel SVM on pooled embeddings, the mean adjacent-sentence cosine, and a length/style-only logistic regression on log word count, log sentence count, and mean sentence length.
+They isolate whether ordered spectral geometry contributes beyond embedding proximity and document length.
+
+\paragraph{Academic evaluation.}
+For HAWT-Acad we use the paper-disjoint construction split: 107 test papers (321 sections per class), 268 reference papers (804 sections per class), and 134 calibration papers (402 sections per class), divided by field so every method sees the same partitions; DetectGPT uses three perturbations and 40 field-stratified calibration papers.
+
+
+\subsection{External General-Domain Validation}
+
+\begin{table*}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{0.93}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{3}{c}{XSum} & \multicolumn{3}{c}{WritingPrompts} & \multicolumn{3}{c}{ArXiv} & \multirow{2}{*}{Avg.} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & \\
+\midrule
+likelihood & 52.02 & 38.82 & 57.94 & 63.68 & \underline{88.48} & 69.46 & \textbf{82.24} & \underline{91.14} & 70.82 & 68.29 \\
+entropy & 60.77 & \underline{71.30} & 64.80 & 43.54 & 39.05 & 39.43 & 30.62 & 35.47 & 53.69 & 48.74 \\
+logrank & 47.24 & 39.67 & 41.05 & 39.71 & 14.24 & 33.72 & 19.29 & 9.06 & 28.24 & 30.25 \\
+DetectGPT & 30.16 & 35.19 & 56.31 & 20.39 & 40.56 & 49.09 & 59.81 & 57.23 & 38.52 & 43.03 \\
+FastDetectGPT & 72.63 & \textbf{90.44} & \textbf{87.00} & 68.27 & \textbf{96.64} & 76.42 & \underline{81.38} & \textbf{96.01} & 82.91 & \textbf{83.52} \\
+Binoculars & 65.70 & 35.79 & 76.36 & 65.39 & 67.77 & \textbf{85.40} & 80.36 & 85.86 & 52.31 & 68.33 \\
+NSGK (kernel) & \underline{79.81} & 65.70 & \underline{80.63} & \underline{87.43} & 64.90 & 73.44 & 70.74 & 72.03 & \underline{83.77} & 75.38 \\
+NSGK (MultiScale) & \textbf{85.40} & 70.30 & 78.10 & \textbf{91.30} & 75.80 & \underline{84.80} & 81.00 & 75.20 & \textbf{89.70} & \underline{81.29} \\
+\bottomrule
+\end{tabular}
+}
+\caption{AUROC (\%) on controlled human--AI pairs across three domains and source LLMs. Baselines and the kernel row are as submitted; MultiScale uses the revision protocol. Best results are bolded and second-best are underlined.}
+\label{tab:nsgk-leg-main}
+
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{0.93}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Method & \multicolumn{2}{c}{M4} & \multicolumn{2}{c}{DetectRL Multi-LLM} & \multicolumn{2}{c}{DetectRL Multi-Domain} & \multicolumn{2}{c}{RealDet} & \multicolumn{2}{c}{Avg.} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & AUROC & F1 & AUROC & F1 & AUROC & F1 & AUROC & F1 & AUROC & F1 \\
+\midrule
+likelihood & \textbf{90.82} & \textbf{81.40} & 36.54 & 66.67 & 58.52 & 66.67 & \underline{89.15} & \underline{83.44} & 68.76 & \underline{74.54} \\
+entropy & 18.00 & 66.22 & 43.64 & 65.65 & 69.75 & 65.17 & 22.96 & 66.67 & 38.59 & 65.93 \\
+logrank & 8.33 & 66.56 & 36.22 & 66.44 & 57.71 & 66.33 & 10.14 & 66.67 & 28.10 & 66.50 \\
+DetectGPT & 56.71 & 66.00 & 46.22 & 65.03 & 26.04 & 66.72 & 53.98 & 67.38 & 45.74 & 66.28 \\
+FastDetectGPT & \underline{86.32} & \underline{78.96} & \underline{67.05} & 66.39 & 57.15 & 64.92 & \textbf{90.18} & \textbf{84.71} & \textbf{75.17} & \underline{73.74} \\
+Binoculars & 55.34 & 67.15 & \textbf{68.78} & \textbf{73.22} & 82.76 & \underline{75.28} & 77.95 & 76.01 & 71.21 & 72.91 \\
+NSGK (kernel) & 63.13 & 67.59 & 63.36 & \underline{71.09} & \underline{84.02} & \textbf{76.53} & 65.86 & 69.07 & 69.09 & 71.07 \\
+NSGK (MultiScale) & 67.00 & 69.38 & 67.00 & 69.26 & \textbf{92.40} & 87.62 & 68.60 & 72.02 & \underline{73.75} & \textbf{74.57} \\
+\bottomrule
+\end{tabular}
+}
+\caption{AUROC and F1 (\%) on four balanced public benchmarks. Baselines and the kernel row are as submitted; MultiScale uses the revision protocol. Best results are bolded, second-best underlined.}
+\label{tab:nsgk-leg-public}
+
+\end{table*}
+
+FastDetectGPT has the highest controlled average AUROC ($83.52\%$), followed by NSGK-MultiScale ($81.29\%$) and the kernel ($75.38\%$); MultiScale leads XSum--Claude ($85.4\%$), WritingPrompts--Claude ($91.3\%$), and ArXiv--GPT4 ($89.7\%$).
+On the public benchmarks (Table~\ref{tab:nsgk-leg-public}), FastDetectGPT again leads on average ($75.17\%$), followed by MultiScale ($73.75\%$) and the kernel ($69.09\%$); MultiScale is strongest on DetectRL Multi-Domain ($92.4\%$, against $84.0\%$ for the kernel and $57.2\%$ for FastDetectGPT) but weaker on M4 and RealDet, so the signal is complementary rather than uniformly superior.
+
+
+\subsection{HAWT-Acad Results}
+
+\paragraph{Main comparison.}
+The revision strips the \texttt{[EQUATION]} parser placeholder from both classes (HAWT-Acad construction), uses 804 reference sections per class, and calibrates all methods on the same 402 held-out calibration sections; the 107 test papers are untouched.
+Table~\ref{tab:hawt-llama} reports AUROC with paper-level intervals, the paper-level AUROC used in the submitted version, and operating points at 1\% and 5\% calibration FPR.
+On cleaned text the multi-scale rank fusion reaches 0.947 [0.931, 0.963], 0.028 above the reference kernel (0.919); the vote and logistic fusions are within 0.015 of it.
+Paper-level AUROC is 0.997, so the submitted 0.918 was not inflated by the released text; the section-level view is simply harder and is what we report, with Table~\ref{tab:hawt-section} giving the per-section comparison.
+At a target 1\% FPR, however, the RBF-SVM on pooled embeddings (AUROC 0.998) flags 94.4\% of machine sections and $k$NN 67.0\%, against 21.8\% for the rank fusion.
+On in-domain academic text from one generator and one prompt family, supervised proximity is the stronger detector, and we do not claim otherwise.
+
+\paragraph{Confound and artifact controls.}
+A length/style-only classifier already reaches 0.898 AUROC.
+Under 1:1 word-count matching it falls to 0.400--0.728 and the multi-scale fusion to 0.760--0.902; inside joint length deciles the fusion holds 0.889--0.942.
+Removing the 75.3\% of human sections that carry the parser placeholder lowers the fusion to 0.897 and the kernel to 0.846, still above the length-only baseline (0.832), so the geometry signal is not the artifact.
+Per-section AUROC is 0.939--0.973 and the per-field range is 0.880--0.988, within what 9--54 test sections per class can resolve.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Method & Intro. & Method & Expts. \\
+\midrule
+likelihood & 0.928 & 0.900 & 0.893 \\
+entropy & 0.213 & 0.410 & 0.348 \\
+logrank & 0.061 & 0.069 & 0.089 \\
+DetectGPT & 0.518 & 0.643 & 0.625 \\
+FastDetectGPT & \textbf{0.974} & \textbf{0.999} & \textbf{0.993} \\
+Binoculars & 0.663 & 0.735 & 0.770 \\
+NSGK (kernel) & 0.932 & 0.893 & 0.951 \\
+NSGK (MultiScale) & \underline{0.948} & \underline{0.939} & \underline{0.973} \\
+\bottomrule
+\end{tabular}
+\caption{Held-out AUROC by section type on the 509-paper HAWT-Acad benchmark (107 test papers, 642 sections; Llama-3 track). Baselines use the released text, which carries the parser artifact; NSGK rows use cleaned text. Same paper-disjoint split; best bolded, second-best underlined.}
+\label{tab:hawt-section}
+\end{table}
+
+\input{tables/tab_hawt_llama}
+
+\paragraph{Generator shift.}
+On the agent track the kernel stays stable (0.919 $\rightarrow$ 0.869), while the multi-scale rank fusion, whose weights are fitted on Llama outputs, drops to 0.791 (vote 0.852, logistic 0.873); at 5\% FPR the kernel flags 28.3\% of machine sections versus 7.2\%.
+Unrecalibrated Llama-to-agent transfer gives 0.679 (0.791 after recalibration), agent-to-Llama loses only 0.033, and leave-one-generator-out calibration on the controlled corpus yields 0.550--0.659.
+Cross-generator calibration, not bank size, is the binding constraint, and the kernel is safer when the target generator is unknown.
+
+\paragraph{Reference size, order, and mixed authorship.}
+From five references per class upward both scores are flat on HAWT-Acad (kernel 0.916--0.918 on Llama, 0.870--0.899 on agent outputs) but on the heterogeneous public and controlled corpora five references cost 0.06--0.13 AUROC, so small banks suffice only when the target domain is represented in development data.
+Permuting sentences leaves the Llama score at 0.945 (from 0.947) and lowers the agent score by 0.016--0.037, so separation does not depend on discourse order; the trajectory view is best read as local geometry.
+Llama-track mixtures with 25/50/75\% machine sentences are flagged 34/42/48\% at the 5\% human threshold; on the agent track at most 6.3\% are flagged at any share, where the operating point rather than the ranking limits detection.
+
+\paragraph{Sentence-count sensitivity.}
+NSGK also benefits from longer trajectories: AUROC rises from 0.682 for 9--15 sentences to 0.937 beyond 15.
+
+
+
+\subsection{Geometric Feature Analysis}
+
+To check that NSGK's score rests on the intended geometric cues, we inspect LVN curvature, magnitude spectra, and spectral entropy on DetectRL Multi-Domain~\cite{DetectRL}, where the kernel separates the classes most clearly under the submitted protocol.
+Figure~\ref{fig:nsgk-feature-md} shows the clearest separation in our audits: machine text has more peaked normalized curvature, low-frequency energy concentration (energy-ratio Cohen's $d{\approx}1.01$), and lower spectral entropy ($d{\approx}0.97$), matching the smoothness hypothesis motivating NSGK.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fig3_features_large.pdf}
+\caption{Curvature and spectrum on DetectRL Multi-Domain (human vs.\ machine): (a)~LVN curvature; (b)~magnitude spectrum; (c)~spectral entropy.}
+\label{fig:nsgk-feature-md}
+\end{figure}
+
+
+
+
+
+\subsection{Efficiency and Robustness}
+\label{sec:nsgk-diagnostics}
+
+\subsubsection{Efficiency}
+
+
+
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fig4_runtime_large.pdf}
+\caption{Runtime per sample on DetectRL Multi-LLM and RealDet.}
+\label{fig:nsgk-leg-time-extra}
+\end{figure}
+
+Perturbation-based DetectGPT has the highest latency because it needs repeated scoring passes; NSGK uses one embedding pass plus a Fourier transform, keeping its runtime below DetectGPT and comparable to lightweight zero-shot statistics on every benchmark we measure (Figure~\ref{fig:nsgk-leg-time-extra}).
+
+\subsubsection{Robustness to Textual Perturbations}
+
+We evaluate insertion, deletion, substitution, and paraphrase attacks on Claude-3.7 Sonnet (Figure~\ref{fig:nsgk-leg-attack}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{Figures/fig5_attack_large.pdf}
+\caption{Detector ROC curves under four perturbations for Claude-3.7 Sonnet text.}
+\label{fig:nsgk-leg-attack}
+\end{figure*}
+
+
+
+On Claude outputs, NSGK obtains 72.91, 72.88, 73.20, and 77.02 AUROC under insertion, deletion, substitution, and paraphrase, respectively. The consistency across local edits and paraphrasing supports the use of normalized document-level trajectory structure, although FastDetectGPT remains stronger on Claude paraphrases and the relative ranking varies for the other generators.
+
+\subsubsection{Effect of Input Length}
+
+Truncating documents to 50, 150, or 250 tokens shows that most methods benefit from more text, while NSGK remains steady at short lengths and improves at 250 tokens.
+
+
+
+\subsection{General-Domain Ablations}
+\label{sec:nsgk-leg-ablation}
+
+\subsubsection{Different Components}
+
+A component ablation removes curvature, the spectrum, or the kernel in turn ($71.71\%$, $64.53\%$, and $67.02\%$ AUROC against $73.63\%$ for SGK), and adding both normalizations raises this to $75.38\%$; the spectrum dominates.
+
+\subsubsection{Hyperparameter Sensitivity}
+
+Kernel, window-size, and embedder sweeps vary AUROC by at most 0.14; we use window 2, which also gives the highest F1.
+
+
+\section{Limitations and Scope}
+\label{sec:limitations}
+
+Our evidence supports a locally calibrated detection signal, not a general-purpose authorship oracle; we state the boundaries explicitly because several were underspecified in the submitted version.
+
+\paragraph{Length and in-domain baselines.}
+The original comparison was confounded by length: human/AI word counts differ by up to fivefold across fields, and a length/style-only classifier alone reaches 0.898 AUROC.
+Under 1:1 matching the multi-scale fusion falls to 0.760--0.902 and the length-only baseline to 0.400--0.728, so the ranking survives but the margin narrows; matching cannot equalize topic, register, or argumentative completeness.
+On in-domain academic text a supervised RBF-SVM on pooled embeddings reaches 0.998 AUROC against 0.947 for MultiScale: with abundant labeled in-domain data, supervised proximity is stronger.
+
+\paragraph{Reference dependence.}
+NSGK is not label-free.
+It optimizes no neural parameters, yet it uses labeled development examples to orient features, weight the spectrum, and set thresholds; papers are disjoint, but domains and generators are not.
+Fixed-reference transfer to an unseen domain or generator is not established, and the reference-size analysis shows how performance changes as the development set shrinks.
+We therefore describe the method as \emph{reference-calibrated} rather than training-free or zero-shot.
+
+\paragraph{Operating points and uncertainty.}
+AUROC alone cannot establish reliability at the false-positive rates that matter for academic integrity.
+We report held-out true-positive rates at 1\% and 5\% calibration FPR with source-paper intervals, rather than point estimates alone, though these operating points remain corpus-specific and must be recomputed before deployment.
+
+\paragraph{Untested populations and provenance conditions.}
+We do not evaluate non-native or multilingual writers, writing-proficiency subgroups, or disciplines outside the sampled English arXiv fields.
+Mixed human--AI authorship is tested only as a controlled sentence-level mixture, not as real co-writing.
+Machine translation, polishing, and human post-editing are outside the current claim; perturbation tests are non-adaptive and do not bound score-targeted rewriting.
+
+\paragraph{Intended use.}
+A detector score is not an authorship probability and should be treated as auxiliary screening evidence alongside provenance information and human review, never as the sole basis for rejection or accusation.
+
+\section{Conclusion}
+
+We introduced NSGK, a reference-calibrated detector that compares normalized spectra of sentence-embedding trajectories without source-model logits or input perturbations.
+It optimizes no neural parameters but depends on a labeled development split matched to the target domain, so semantic geometry is useful but domain-dependent evidence for local validation alongside human review.
+
+\section*{Acknowledgments}
+
+We thank all the anonymous reviewers for their constructive feedback. This research is supported by Beijing Municipal Science \& Technology Commission: New Generation of Information and Communication Technology Innovation - Research and Demonstration Application of Key Technologies for Privacy Protection of Massive Data for Large Model Training and Application (Z231100005923047).
+
+\setlength{\bibsep}{0pt}
+\bibliography{aaai2027}
+
+\end{document}

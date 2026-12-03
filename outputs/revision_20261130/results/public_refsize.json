@@ -1,0 +1,25 @@
+{
+  "corpus": "public",
+  "sizes": {
+    "5": {
+      "nsgk_kernel": 0.575,
+      "ms_rank": 0.504
+    },
+    "10": {
+      "nsgk_kernel": 0.559,
+      "ms_rank": 0.569
+    },
+    "20": {
+      "nsgk_kernel": 0.595,
+      "ms_rank": 0.568
+    },
+    "40": {
+      "nsgk_kernel": 0.604,
+      "ms_rank": 0.592
+    },
+    "80": {
+      "nsgk_kernel": 0.65,
+      "ms_rank": 0.634
+    }
+  }
+}

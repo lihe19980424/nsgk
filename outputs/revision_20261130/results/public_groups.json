@@ -1,0 +1,42 @@
+{
+  "DetectRL Multi-Domain": {
+    "ms_rank": 0.924,
+    "ms_vote": 0.924,
+    "ms_logistic": 0.958,
+    "nsgk_kernel": 0.838,
+    "pooled_knn": 0.953,
+    "pooled_svm": 0.987,
+    "adjacent": 0.869,
+    "length_only": 0.975
+  },
+  "DetectRL Multi-LLM": {
+    "ms_rank": 0.67,
+    "ms_vote": 0.652,
+    "ms_logistic": 0.719,
+    "nsgk_kernel": 0.628,
+    "pooled_knn": 0.945,
+    "pooled_svm": 0.969,
+    "adjacent": 0.447,
+    "length_only": 0.712
+  },
+  "M4": {
+    "ms_rank": 0.67,
+    "ms_vote": 0.661,
+    "ms_logistic": 0.745,
+    "nsgk_kernel": 0.626,
+    "pooled_knn": 0.764,
+    "pooled_svm": 0.841,
+    "adjacent": 0.665,
+    "length_only": 0.526
+  },
+  "RealDet": {
+    "ms_rank": 0.686,
+    "ms_vote": 0.689,
+    "ms_logistic": 0.779,
+    "nsgk_kernel": 0.652,
+    "pooled_knn": 0.834,
+    "pooled_svm": 0.904,
+    "adjacent": 0.697,
+    "length_only": 0.636
+  }
+}

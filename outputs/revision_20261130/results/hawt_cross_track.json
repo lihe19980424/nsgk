@@ -1,0 +1,12 @@
+{
+  "hawt_llama->hawt_agent": {
+    "transfer_auc": 0.679,
+    "recalibrated_auc": 0.791,
+    "n_test": 642
+  },
+  "hawt_agent->hawt_llama": {
+    "transfer_auc": 0.914,
+    "recalibrated_auc": 0.947,
+    "n_test": 642
+  }
+}

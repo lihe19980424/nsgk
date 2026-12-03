@@ -1,0 +1,295 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amssymb}
+\graphicspath{{../}{./}}
+\newcommand{\compressvspace}{\vspace{-1\baselineskip}}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{0}
+
+\title{Supplementary Material: Semantic Trajectory Spectra for AI-Generated Text Detection}
+\author{
+    %Authors
+    % All authors must be in the same font size and format.
+    He Li\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3},
+    Xiaojun Chen\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3}\thanks{Corresponding author.},
+    Jingcheng He\textsuperscript{\rm 1}\textsuperscript{\rm 2}\textsuperscript{\rm 3},
+    Zhendong Zhao\textsuperscript{\rm 1}\textsuperscript{\rm 2}
+}
+
+\affiliations{
+    %Afiliations
+    \textsuperscript{\rm 1}Institute of Information Engineering, Chinese Academy of Sciences, Beijing, China\\
+    \textsuperscript{\rm 2}State Key Laboratory of Cyberspace Security Defense, Beijing, China\\
+    \textsuperscript{\rm 3}School of Cyber Security, University of Chinese Academy of Sciences, Beijing, China\\
+    % email address must be in roman text type, not monospace or sans serif
+    \{lihe2023, chenxiaojun, hejingcheng, zhaozhendong\}@iie.ac.cn
+}
+
+\begin{document}
+
+\maketitle
+
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\appendix
+
+\section{Additional NSGK Results}
+\label{app:nsgk-additional}
+
+
+
+\subsection{Additional Robustness Results}
+
+Figure~\ref{fig:nsgk-leg-attack-extra} reports GPT-4 Turbo and Gemini-2.0 Flash; the Claude panel is in the main paper. Generator differences are substantial: FastDetectGPT is strong on Gemini and GPT-4 paraphrases, while NSGK is more stable across GPT-4 perturbations.
+
+\FloatBarrier
+
+\section{HAWT-Acad Construction and Diagnostics}
+\label{app:hawt-supplement}
+
+\subsection{Sample Construction}
+
+For paper $p$ and section type $s\in\{\textsc{introduction},\textsc{method},\textsc{experiments}\}$, each record pairs an idea card $c_p$, a human reference $x^{\mathrm{human}}_{p,s}$, a reconstruction $x^{\mathrm{ai}}_{p,s,g}\sim G_g(\cdot\mid c_p,s)$, metadata, similarity statistics, and task labels; human references are license-gated, while cards, reconstructions, hashes, and metadata can be distributed separately.
+
+We extract the three target sections from English open-access papers with clear structure and verifiable access terms using a role-aware parser and manual spot checks; idea cards summarize the problem, method, evaluation plan, contributions, and limitations, exclude target text and long previews, and may retain field-specific terminology.
+
+Figure~\ref{fig:hawt-overview} summarizes the pipeline: a role-aware parser extracts the human target section and a rule-assisted idea card from each paper, and both generators reconstruct the same section type from the same card, so research content is held fixed while the generation process varies.
+
+The local generator is Meta Llama-3-8B-Instruct with temperature 0.35, top-$p$ 0.9, seed 42, and at most 1,536 new tokens.
+The matched agent track uses \texttt{gpt-5-codex} with the \texttt{codex\_app\_template\_assisted} backend on the same cards and section targets.
+Prompts request 450--800 words, prohibit unsupported numerical results and formatting artifacts, and permit up to two retries after a length or format failure.
+
+\subsection{Quality Control, Tasks, and Splits}
+\label{sec:hawt-construction}
+
+A generated section passes if it is non-empty, has at least 350 words, ends with a complete sentence, and contains no meta-reasoning or heading artifacts.
+From 522 generation-ready papers, we retain the 509 with complete, accepted three-section outputs from both generators; the excluded 13 lack an accepted Llama triad.
+All 3,054 retained AI sections pass the gate.
+
+The released human sections inherit one parser artifact: the literal token \texttt{[EQUATION]} marks where the PDF parser dropped a display formula.
+It occurs in 75.3\% of human sections and 0.1\% of machine sections; on the 642 held-out sections, a classifier that only checks for the token reaches 0.88 AUROC with the human class as positive.
+Because that shortcut is unrelated to authorship, all revision analyses remove the token and any empty parenthesis it leaves behind from both versions before extraction, and we report the artifact rate as a diagnostic rather than a result.
+The submitted version's HAWT-Acad numbers were computed on the released text and therefore include this artifact.
+
+We record word $n$-gram Jaccard overlap, longest-common-subsequence ratio, exact 10-word overlaps, and longest identical spans.
+A legacy \texttt{memorization\_or\_copy\_risk} flag combines thresholds over these values.
+Because source-derived idea cards preserve technical phrases, this flag mixes shared conditioning with possible reuse and cannot establish copying.
+It is retained as advisory metadata and never filters benchmark membership.
+
+All HAWT-Acad experiments use a field-stratified paper split: 402 papers for reference construction and threshold calibration and 107 held-out papers for testing.
+T1--T3 use the Llama track unless stated otherwise.
+DetectGPT uses three perturbations and a seed-42, field-stratified 40-paper subset of the calibration partition; the held-out test set is unchanged.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/hawt_acad_dataset_overview.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/hawt_acad_field_year_heatmap.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/hawt_acad_section_length_distribution.png}
+\end{minipage}
+\caption{HAWT-Acad fields, publication years, and section lengths.}
+\label{fig:dataset-statistics}
+\end{figure*}
+
+Figure~\ref{fig:dataset-statistics} reports field, year, and length coverage: the 509 papers span 13 fields and publication years 2015--2022, and the length panels show the distribution overlap that motivates the length-matched controls below.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{Figures/HAWT.pdf}
+\caption{Construction of the paired HAWT-Acad benchmark.}
+\label{fig:hawt-overview}
+\end{figure*}
+
+
+\subsection{Overall Academic Detection}
+
+Table~\ref{tab:main-results} reports held-out test performance for Task~T1.
+NSGK reaches 87.7\% accuracy and 0.918 AUROC without source-model logits, outperforming likelihood, DetectGPT, and Binoculars in this controlled comparison.
+The stratified results in the main paper provide the corresponding section-, field-, and length-level view.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Detector} & \textbf{Acc} & \textbf{AUROC} & \textbf{F1} & \textbf{$n$} \\
+\midrule
+likelihood        & 0.813 & 0.892 & 0.826 & 642 \\
+entropy           & 0.498 & 0.335 & 0.665 & 642 \\
+logrank           & 0.500 & 0.085 & 0.667 & 642 \\
+DetectGPT$^{*}$   & 0.523 & 0.592 & 0.677 & 642 \\
+Binoculars        & 0.603 & 0.720 & 0.689 & 642 \\
+NSGK (kernel)     & \textbf{0.877} & \textbf{0.918} & \textbf{0.888} & 642 \\
+NSGK (MultiScale)$^{\dagger}$ & --- & 0.947 & --- & 642 \\
+\bottomrule
+\end{tabular}
+\caption{HAWT-Acad results on held-out papers, computed on the released text as in the submitted version. $^{*}$DetectGPT uses three perturbations and 40 calibration papers. Because the released text contains the \texttt{[EQUATION]} parser artifact (described above), all numbers in this table include any shortcut it permits; the revision's cleaned-text analyses are reported separately. $^{\dagger}$MultiScale is evaluated on placeholder-cleaned text with the revision calibration; its rank fusion has no calibrated hard threshold for this released-text comparison, so accuracy and F1 are not reported here.}
+\label{tab:main-results}
+
+\end{table}
+
+\subsection{Additional HAWT-Acad Diagnostics}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Sentence bucket} & \textbf{H} & \textbf{AI} & \textbf{Acc} & \textbf{AUROC} \\
+\midrule
+9--15         & 12  & 43  & 0.782 & 0.682 \\
+$>15$         & 302 & 278 & 0.897 & 0.937 \\
+\bottomrule
+\end{tabular*}
+\caption{NSGK sensitivity to sentence count on held-out HAWT-Acad texts.}
+\label{tab:sent-sens}
+\end{table}
+
+\subsection{Cleaned-Protocol Stratified Results}
+
+\input{tables/tab_hawt_agent}
+
+\input{tables/tab_length_matched}
+
+\input{tables/tab_artifact}
+
+\input{tables/tab_stratified}
+
+Under the cleaned protocol NSGK-MultiScale keeps a positive margin over the length/style-only baseline in every section type, and the per-field spread is within what 9--54 test sections per class can resolve.
+The length buckets reuse the submitted boundaries and are shown only for comparability; the long bucket contains two machine sections, so its value is not informative.
+
+\subsection{Reference Size, Transfer, and Mixed Authorship}
+
+The reference-size curve (Table~\ref{tab:refsize}) separates domain match from bank size: on both HAWT-Acad tracks the kernel changes by at most 0.03 from five to eighty references per class, whereas on the pooled public and controlled corpora five references per class leave the kernel at 0.56--0.58 and AUROC rises by 0.06--0.13 as the bank grows to eighty.
+Individual draws differ by up to 0.03 at small $n$, which explains the non-monotone entries at ten and twenty references.
+
+Order matters little: permuting test sentences leaves the Llama score at 0.945 (from 0.947) and the agent score at 0.754--0.775 (from 0.791); permuting calibration sentences as well changes the Llama score by 0.001.
+
+Transfer between the two HAWT-Acad tracks is asymmetric (Table~\ref{tab:transfer-hawt}): directions and weights fitted on Llama outputs reach 0.679 on agent outputs and 0.791 after recalibration, while the reverse transfer loses only 0.033.
+On the controlled corpus, leave-one-generator-out calibration (Table~\ref{tab:logo}) reaches 0.659 for Claude, 0.636 for Gemini, and 0.550 for GPT-4, so cross-generator calibration, rather than bank size, is the binding constraint.
+Mixed-authorship flag rates (Table~\ref{tab:mixed}) are monotone on the Llama track (0.34, 0.42, 0.48 at 25\%, 50\%, and 75\% machine sentences) but stay below 0.07 (0.040--0.063) at every share on the agent track, where the stricter threshold dominates.
+
+\input{tables/tab_refsize}
+
+\input{tables/tab_transfer}
+
+\input{tables/tab_mixed}
+
+\subsection{Protocol for the Added Controls}
+
+The revision analyses reuse the benchmark split without re-drawing it.
+The 107 test papers are never used for reference construction or calibration.
+The remaining 402 papers are divided within each field into 268 reference papers and 134 calibration papers, so the reference set contains 804 sections per class and the calibration set 402 sections per class across the three section types.
+The reference-kernel detector uses all reference sections; the multi-scale variant uses only the calibration sections to set feature directions, weights, and rank anchors.
+
+Thresholds target a false-positive rate on calibration humans, and every operating point is reported with the realized false-positive rate on held-out humans and a Wilson interval.
+AUROC intervals come from 1{,}000 bootstrap resamples; the resampling unit is the source paper on HAWT-Acad and the document on the public corpora.
+
+Length matching is one-to-one within each section type on log word count with a caliper of 0.10 log units, preserving the paper split; the matched pair count and the matched human/AI mean lengths are reported with each result.
+For reference-size sensitivity we subsample $n$ references per class for the kernel and $n$ calibration papers per class for the multi-scale variant, averaging five random draws.
+The shuffled-order control permutes sentence order independently in calibration documents and test documents, then recomputes directions, weights, and scores.
+Mixed-authorship documents alternate sentences from the human and machine versions of the same section at 25\%, 50\%, and 75\% machine share and are flagged at the human-5\% calibration threshold.
+Generator transfer is measured in both directions between the Llama and writing-agent tracks on the same papers, and on the controlled corpus by leave-one-generator-out calibration over Claude, Gemini, and GPT-4.
+
+\subsection{Auxiliary Tasks}
+
+For T2, EncoderPerSectionType reaches 61.2\% accuracy and 0.741 AUROC, below the unified encoder at 71.5\% and 0.796; splitting calibration by section type loses more data than the type label contributes.
+For T3, EncoderIdeaConditioned remains at chance (50.0\% accuracy, 0.501 AUROC), whereas EncoderSectionOnly reaches 71.5\% and 0.796.
+NSGK is text-only and does not consume the idea card.
+
+\subsection{Responsible Use}
+
+HAWT-Acad supports detector development and auditing, not automated adjudication.
+A score should not serve as sole evidence for rejection, discipline, or a finding of misconduct.
+Editors, reviewers, and institutions should combine detector signals with provenance, disclosed writing context, calibrated uncertainty, human review, and an opportunity for authors to respond.
+The benchmark covers English papers from 13 fields and does not establish reliability for other languages, multilingual or non-native styles, disciplines outside the sample, or future writing systems.
+Any deployment requires local validation and monitoring of false-positive disparities.
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=\linewidth]{Figures/attack_robustness_gpt4_gemini.png}
+\caption{Perturbation robustness for GPT-4 Turbo and Gemini-2.0 Flash text.}
+\label{fig:nsgk-leg-attack-extra}
+\end{figure*}
+
+\section{Additional General-Domain Diagnostics}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/length_eval_plot.pdf}
+\caption{Detector AUROC as input length increases from 50 to 250 tokens.}
+\label{fig:nsgk-leg-length}
+\compressvspace
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{3}{c}{XSum} & \multicolumn{3}{c}{WritingPrompts} & \multicolumn{3}{c}{ArXiv} & \multirow{2}{*}{Avg.} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & \\
+\midrule
+SGK w/o Curvature & 77.52 & 63.34 & 73.68 & 87.62 & 64.52 & 68.43 & 66.81 & 64.76 & 78.71 & 71.71 \\
+SGK w/o Spectrum & 76.69 & 60.14 & 59.07 & 86.35 & 58.03 & 42.90 & 60.85 & 56.27 & 80.50 & 64.53 \\
+SGK w/o Kernel & 78.54 & \textbf{66.45} & 39.94 & \textbf{87.95} & 65.20 & 69.41 & 53.03 & 60.14 & 82.55 & 67.02 \\
+SGK & 77.96 & 61.55 & 77.53 & 87.46 & \underline{65.26} & \underline{74.86} & 67.09 & 70.28 & 80.73 & 73.63 \\
+SGK + LVN & 79.28 & 62.72 & 79.29 & \underline{87.73} & \textbf{65.41} & \textbf{77.97} & 68.10 & 71.44 & 82.59 & 74.95 \\
+SGK + RelEnt & \underline{79.62} & \underline{66.27} & \underline{80.38} & 87.56 & 64.66 & 71.20 & \textbf{70.83} & \textbf{72.09} & \underline{82.64} & \underline{75.03} \\
+NSGK(SGK + LVN + RelEnt) & \textbf{79.81} & 65.70 & \textbf{80.63} & 87.43 & 64.90 & 73.44 & \underline{70.74} & \underline{72.03} & \textbf{83.77} & \textbf{75.38} \\
+\bottomrule
+\end{tabular}
+}
+\caption{General-domain ablation of SGK components and normalization choices.}
+\label{tab:nsgk-leg-ablation-full}
+\compressvspace
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/nsgk_sensitivity_compact.pdf}
+\caption{NSGK sensitivity to kernel, window size, and sentence embedder.}
+\label{fig:nsgk-sensitivity}
+\compressvspace
+\end{figure}
+
+\subsection{Reference-Matched General-Domain Baselines}
+
+Tables~\ref{tab:controlled} and~\ref{tab:public-full} report the reference-matched baselines introduced in the main paper: pooled-embedding $k$NN and RBF-SVM, mean adjacent cosine, and a length/style-only logistic regression.
+On both corpora the supervised embeddings remain stronger than the trajectory geometry, and the length/style-only baseline is competitive on DetectRL Multi-Domain, consistent with the HAWT-Acad controls.
+
+\input{tables/tab_controlled}
+
+\input{tables/tab_public_full}
+
+\end{document}

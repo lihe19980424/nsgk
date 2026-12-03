@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+& & \multicolumn{4}{c}{1:1 matched (caliper 0.10)} & \multicolumn{3}{c}{overlap region} & \multicolumn{3}{c}{decile-stratified} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Track & Section & $n$ & MS-rank & NSGK & Len-only & $n$H/$n$AI & MS-rank & NSGK & MS-rank & NSGK & Len-only \\
+\midrule
+Llama-3 & experiments & 16 & 0.902 & 0.855 & 0.895 & 21/107 & 0.923 & 0.903 & 0.889 & 0.811 & 0.668 \\
+Llama-3 & introduction & 27 & 0.771 & 0.679 & 0.728 & 26/107 & 0.881 & 0.880 & 0.893 & 0.775 & 0.727 \\
+Llama-3 & method & 22 & 0.760 & 0.655 & 0.664 & 27/107 & 0.915 & 0.892 & 0.942 & 0.617 & 0.400 \\
+gpt-5-codex & experiments & 7 & 0.918 & 1.000 & 1.000 & 2/107 & 0.696 & 1.000 & 0.541 & 0.600 & 0.353 \\
+gpt-5-codex & introduction & 26 & 0.615 & 0.802 & 0.692 & 21/107 & 0.591 & 0.779 & 0.739 & 0.885 & 0.827 \\
+gpt-5-codex & method & 12 & 0.653 & 0.479 & 0.323 & 9/107 & 0.618 & 0.546 & 0.733 & 0.817 & 0.667 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Length controls on held-out HAWT-Acad sections. The 1:1 panel matches human and machine sections one-to-one within a section type on log word count; the overlap panel keeps all documents inside the shared word-count range; the decile panel averages AUROC inside joint log-length deciles, weighted by the smaller class.}
+\label{tab:length-matched}
+\end{table*}

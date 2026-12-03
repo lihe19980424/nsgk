@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Public datasets are linked, never stored
+Data
+data/hawt_acad_509/internal
+
+# Restricted HAWT-Acad source text (not redistributable)
+data/hawt_acad_509/restricted/
+
+# Large release artifacts live on the GitHub Releases page
+data/hawt_acad_509/*.zip
+data/hawt_acad_509/release/metadata.jsonl
+
+# Experiment caches
+outputs/revision_20261130/cache/
+outputs/**/cache/
+
+# LaTeX build products
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+paper/supp_test.*
+
+# OS / editor
+.DS_Store
+*.swp

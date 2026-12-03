@@ -1,0 +1,8 @@
+{
+  "corpus": "hawt_agent",
+  "papers": 107,
+  "n": 642,
+  "original_auc": 0.791,
+  "shuffled_query_auc": 0.754,
+  "shuffled_all_auc": 0.775
+}

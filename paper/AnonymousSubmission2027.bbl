@@ -1,0 +1,95 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Bao et~al.(2024)Bao, Zhao, Teng, Yang, and Zhang}]{Fast-DetectGPT}
+Bao, G.; Zhao, Y.; Teng, Z.; Yang, L.; and Zhang, Y. 2024.
+\newblock Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature.
+\newblock In \emph{International Conference on Learning Representations}, volume 2024, 24814--24836.
+
+\bibitem[{Dugan et~al.(2024)Dugan, Hwang, Trhl{\'i}k, Zhu, Ludan, Xu, Ippolito, and Callison-Burch}]{dugan-etal-2024-raid}
+Dugan, L.; Hwang, A.; Trhl{\'i}k, F.; Zhu, A.; Ludan, J.~M.; Xu, H.; Ippolito, D.; and Callison-Burch, C. 2024.
+\newblock {RAID}: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 12463--12492. Bangkok, Thailand: Association for Computational Linguistics.
+
+\bibitem[{Fan, Lewis, and Dauphin(2018)}]{WritingPrompts}
+Fan, A.; Lewis, M.; and Dauphin, Y. 2018.
+\newblock Hierarchical Neural Story Generation.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 889--898. Melbourne, Australia: Association for Computational Linguistics.
+
+\bibitem[{Gehrmann, Strobelt, and Rush(2019)}]{LogRank}
+Gehrmann, S.; Strobelt, H.; and Rush, A. 2019.
+\newblock {GLTR}: Statistical Detection and Visualization of Generated Text.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics: System Demonstrations}, 111--116. Florence, Italy: Association for Computational Linguistics.
+
+\bibitem[{Hans et~al.(2024)Hans, Schwarzschild, Cherepanova, Kazemi, Saha, Goldblum, Geiping, and Goldstein}]{Binoculars}
+Hans, A.; Schwarzschild, A.; Cherepanova, V.; Kazemi, H.; Saha, A.; Goldblum, M.; Geiping, J.; and Goldstein, T. 2024.
+\newblock Spotting {LLM}s With Binoculars: Zero-Shot Detection of Machine-Generated Text.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, 17519--17537. PMLR.
+
+\bibitem[{Hashimoto, Zhang, and Liang(2019)}]{Likelihood}
+Hashimoto, T.~B.; Zhang, H.; and Liang, P. 2019.
+\newblock Unifying Human and Statistical Evaluation for Natural Language Generation.
+\newblock In \emph{Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)}, 1689--1701. Minneapolis, Minnesota: Association for Computational Linguistics.
+
+\bibitem[{Hu, Chen, and Ho(2023)}]{RADAR}
+Hu, X.; Chen, P.-Y.; and Ho, T.-Y. 2023.
+\newblock RADAR: robust AI-text detection via adversarial learning.
+\newblock In \emph{Proceedings of the 37th International Conference on Neural Information Processing Systems}, NIPS '23. Red Hook, NY, USA: Curran Associates Inc.
+
+\bibitem[{Ippolito et~al.(2020)Ippolito, Duckworth, Callison-Burch, and Eck}]{Entropy}
+Ippolito, D.; Duckworth, D.; Callison-Burch, C.; and Eck, D. 2020.
+\newblock Automatic Detection of Generated Text is Easiest when Humans are Fooled.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, 1808--1822. Online: Association for Computational Linguistics.
+
+\bibitem[{Kirchenbauer et~al.(2023)Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}]{KGW}
+Kirchenbauer, J.; Geiping, J.; Wen, Y.; Katz, J.; Miers, I.; and Goldstein, T. 2023.
+\newblock A Watermark for Large Language Models.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, 17061--17084. PMLR.
+
+\bibitem[{Mitchell et~al.(2023)Mitchell, Lee, Khazatsky, Manning, and Finn}]{DetectGPT}
+Mitchell, E.; Lee, Y.; Khazatsky, A.; Manning, C.~D.; and Finn, C. 2023.
+\newblock {D}etect{GPT}: Zero-Shot Machine-Generated Text Detection using Probability Curvature.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, 24950--24962. PMLR.
+
+\bibitem[{Narayan, Cohen, and Lapata(2018)}]{XSum}
+Narayan, S.; Cohen, S.~B.; and Lapata, M. 2018.
+\newblock Don{'}t Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing}, 1797--1807. Brussels, Belgium: Association for Computational Linguistics.
+
+\bibitem[{Solaiman et~al.(2019)Solaiman, Brundage, Clark, Askell, Herbert-Voss, Wu, Radford, Krueger, Kim, Kreps, McCain, Newhouse, Blazakis, McGuffie, and Wang}]{OpenAI-D}
+Solaiman, I.; Brundage, M.; Clark, J.; Askell, A.; Herbert-Voss, A.; Wu, J.; Radford, A.; Krueger, G.; Kim, J.~W.; Kreps, S.; McCain, M.; Newhouse, A.; Blazakis, J.; McGuffie, K.; and Wang, J. 2019.
+\newblock Release Strategies and the Social Impacts of Language Models.
+\newblock arXiv:1908.09203.
+
+\bibitem[{Stokel-Walker(2022)}]{essays-Nature}
+Stokel-Walker, C. 2022.
+\newblock AI bot ChatGPT writes smart essays — should professors worry?
+\newblock \emph{Nature}.
+
+\bibitem[{Thorp(2023)}]{thorp2023chatgpt}
+Thorp, H.~H. 2023.
+\newblock Chat{GPT} Is Fun, but It Is Not a Scientist.
+\newblock \emph{Science}, 379(6630): 313.
+
+\bibitem[{Uchendu et~al.(2021)Uchendu, Ma, Le, Zhang, and Lee}]{uchendu-etal-2021-turingbench-benchmark}
+Uchendu, A.; Ma, Z.; Le, T.; Zhang, R.; and Lee, D. 2021.
+\newblock {TURINGBENCH}: A Benchmark Environment for {T}uring Test in the Age of Neural Text Generation.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2021}, 2001--2016. Punta Cana, Dominican Republic: Association for Computational Linguistics.
+
+\bibitem[{Wang et~al.(2024)Wang, Mansurov, Ivanov, Su, Shelmanov, Tsvigun, Whitehouse, Mohammed~Afzal, Mahmoud, Sasaki, Arnold, Aji, Habash, Gurevych, and Nakov}]{M4}
+Wang, Y.; Mansurov, J.; Ivanov, P.; Su, J.; Shelmanov, A.; Tsvigun, A.; Whitehouse, C.; Mohammed~Afzal, O.; Mahmoud, T.; Sasaki, T.; Arnold, T.; Aji, A.~F.; Habash, N.; Gurevych, I.; and Nakov, P. 2024.
+\newblock M4: Multi-generator, Multi-domain, and Multi-lingual Black-Box Machine-Generated Text Detection.
+\newblock In \emph{Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)}, 1369--1407. St. Julian{'}s, Malta: Association for Computational Linguistics.
+
+\bibitem[{Wu et~al.(2024)Wu, Zhan, Wong, Yang, Yang, Yuan, and Chao}]{DetectRL}
+Wu, J.; Zhan, R.; Wong, D.~F.; Yang, S.; Yang, X.; Yuan, Y.; and Chao, L.~S. 2024.
+\newblock DetectRL: Benchmarking LLM-Generated Text Detection in Real-World Scenarios.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 100369--100401. Curran Associates, Inc.
+
+\bibitem[{Zhu et~al.(2025)Zhu, Ren, Cao, Lin, Fang, and Li}]{RealDet}
+Zhu, X.; Ren, Y.; Cao, Y.; Lin, X.; Fang, F.; and Li, Y. 2025.
+\newblock Reliably Bounding False Positives: A Zero-Shot Machine-Generated Text Detection Framework via Multiscaled Conformal Prediction.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 12298--12319. Vienna, Austria: Association for Computational Linguistics.
+\newblock ISBN 979-8-89176-251-0.
+
+\end{thebibliography}

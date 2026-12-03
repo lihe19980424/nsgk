@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Method & AUROC & $n$ \\
+\midrule
+MS-rank & 0.897 & 398 \\
+MS-vote & 0.907 & 398 \\
+MS-logit & 0.934 & 398 \\
+NSGK-kern & 0.846 & 398 \\
+kNN & 0.966 & 398 \\
+RBF-SVM & 0.996 & 398 \\
+Adj-cos & 0.793 & 398 \\
+Len-only & 0.832 & 398 \\
+\bottomrule
+\end{tabular}
+\caption{Diagnostic: held-out AUROC when human test sections that carry the \texttt{[EQUATION]} placeholder are removed (all machine sections kept). Remaining inflation would indicate other shortcuts.}
+\label{tab:artifact}
+\end{table}

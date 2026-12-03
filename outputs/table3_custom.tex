@@ -1,0 +1,24 @@
+\begin{tabular}{llrr}
+\toprule
+Dataset & Method & AUROC(\%) & F1(\%) \\
+\midrule
+ICLR Reviews (human vs AI) & len_chars (untrained) & 84.90 & 83.38 \\
+ICLR Reviews (human vs AI) & n_sents (untrained) & 69.35 & 74.21 \\
+ICLR Reviews (human vs AI) & repetition_rate (untrained) & 71.72 & 67.27 \\
+ICLR Reviews (human vs AI) & clf_mu (trained) & 99.84 & 99.33 \\
+ICLR Reviews (human vs AI) & clf_trSigma (trained) & 82.47 & 80.75 \\
+ICLR Reviews (human vs AI) & clf_mu_norm (trained) & 67.56 & 72.53 \\
+ICLR Reviews (human vs AI) & clf_mean_e_norm (trained) & 74.05 & 77.51 \\
+ICLR Reviews (human vs AI) & clf_mean_adj_cos (trained) & 88.83 & 85.45 \\
+ICLR Reviews (human vs AI) & NSGK spectral_entropy (ours) & 69.85 & 73.82 \\
+ArXiv (human vs GPT4) & len_chars (untrained) & 86.41 & 67.09 \\
+ArXiv (human vs GPT4) & n_sents (untrained) & 84.34 & 61.66 \\
+ArXiv (human vs GPT4) & repetition_rate (untrained) & 69.31 & 61.63 \\
+ArXiv (human vs GPT4) & clf_mu (trained) & 99.78 & 98.15 \\
+ArXiv (human vs GPT4) & clf_trSigma (trained) & 75.22 & 73.59 \\
+ArXiv (human vs GPT4) & clf_mu_norm (trained) & 78.03 & 75.03 \\
+ArXiv (human vs GPT4) & clf_mean_e_norm (trained) & 61.08 & 66.95 \\
+ArXiv (human vs GPT4) & clf_mean_adj_cos (trained) & 59.92 & 67.38 \\
+ArXiv (human vs GPT4) & NSGK spectral_entropy (ours) & 83.41 & 32.29 \\
+\bottomrule
+\end{tabular}

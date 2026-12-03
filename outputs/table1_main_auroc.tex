@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{AUROC (\%) of detectors on human-written vs. AI-generated text across datasets and source LLMs.} Best results are bolded and second-best are underlined.}
+\label{tab:main_auroc}
+\setlength{\tabcolsep}{3mm}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{1\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{3}{c}{XSum} & \multicolumn{3}{c}{WritingPrompts} & \multicolumn{3}{c}{ArXiv} & \multirow{2}{*}{Avg.} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & Claude & Gemini & GPT4 & \\
+\midrule
+likelihood & 52.02 & 38.82 & 57.94 & 63.68 & \underline{88.48} & 69.46 & \textbf{82.24} & \underline{91.14} & 70.82 & 68.29 \\
+entropy & 60.77 & \underline{71.30} & 64.80 & 43.54 & 39.05 & 39.43 & 30.62 & 35.47 & 53.69 & 48.74 \\
+logrank & 47.24 & 39.67 & 41.05 & 39.71 & 14.24 & 33.72 & 19.29 & 9.06 & 28.24 & 30.25 \\
+DetectGPT & 30.16 & 35.19 & 56.31 & 20.39 & 40.56 & 49.09 & 59.81 & 57.23 & 38.52 & 43.03 \\
+FastDetectGPT & \underline{72.63} & \textbf{90.44} & \textbf{87.00} & \underline{68.27} & \textbf{96.64} & \underline{76.42} & \underline{81.38} & \textbf{96.01} & \underline{82.91} & \textbf{83.52} \\
+Binoculars & 65.70 & 35.79 & 76.36 & 65.39 & 67.77 & \textbf{85.40} & 80.36 & 85.86 & 52.31 & 68.33 \\
+NSGK(ours) & \textbf{79.81} & 65.70 & \underline{80.63} & \textbf{87.43} & 64.90 & 73.44 & 70.74 & 72.03 & \textbf{83.77} & \underline{75.38} \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

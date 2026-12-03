@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Multi-Domain & Multi-LLM & M4 & RealDet \\
+\midrule
+kNN (pooled) & 0.953 & 0.945 & 0.764 & 0.834 \\
+RBF-SVM (pooled) & 0.987 & 0.969 & 0.841 & 0.904 \\
+Adjacent cosine & 0.869 & 0.447 & 0.665 & 0.697 \\
+Length/style & 0.975 & 0.712 & 0.526 & 0.636 \\
+\bottomrule
+\end{tabular}
+\caption{Public-benchmark AUROC for the reference-matched baselines by dataset (1{,}000/class), each dataset calibrated and tested on its own split.}
+\label{tab:public-full}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Detection performance on public benchmark datasets.} Each dataset reports AUROC and F1 separately. Best results are bolded and second-best are underlined.}
+\label{tab:public_benchmarks}
+\setlength{\tabcolsep}{3mm}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{1\linewidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+Method & \multicolumn{2}{c}{M4} & \multicolumn{2}{c}{DetectRL Multi-LLM} & \multicolumn{2}{c}{DetectRL Multi-Domain} & \multicolumn{2}{c}{RealDet} & \multicolumn{2}{c}{Avg.} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method & AUROC & F1 & AUROC & F1 & AUROC & F1 & AUROC & F1 & AUROC & F1 \\
+\midrule
+likelihood & \textbf{90.82} & \textbf{81.40} & 36.54 & 66.67 & 58.52 & 66.67 & \underline{89.15} & \underline{83.44} & 68.76 & \textbf{74.54} \\
+entropy & 18.00 & 66.22 & 43.64 & 65.65 & 69.75 & 65.17 & 22.96 & 66.67 & 38.59 & 65.93 \\
+logrank & 8.33 & 66.56 & 36.22 & 66.44 & 57.71 & 66.33 & 10.14 & 66.67 & 28.10 & 66.50 \\
+DetectGPT & 56.71 & 66.00 & 46.22 & 65.03 & 26.04 & 66.72 & 53.98 & 67.38 & 45.74 & 66.28 \\
+FastDetectGPT & \underline{86.32} & \underline{78.96} & \underline{67.05} & 66.39 & 57.15 & 64.92 & \textbf{90.18} & \textbf{84.71} & \textbf{75.17} & \underline{73.74} \\
+Binoculars & 55.34 & 67.15 & \textbf{68.78} & \textbf{73.22} & \underline{82.76} & \underline{75.28} & 77.95 & 76.01 & \underline{71.21} & 72.91 \\
+NSGK(ours) & 63.13 & 67.59 & 63.36 & \underline{71.09} & \textbf{84.02} & \textbf{76.53} & 65.86 & 69.07 & 69.09 & 71.07 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

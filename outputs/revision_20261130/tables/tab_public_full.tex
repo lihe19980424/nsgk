@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Method & DetectRL Multi-Domain & DetectRL Multi-LLM & M4 & RealDet \\
+\midrule
+NSGK-MultiScale (rank fusion) & 0.924 & 0.670 & 0.670 & 0.686 \\
+MultiScale (vote fusion) & 0.924 & 0.652 & 0.661 & 0.689 \\
+MultiScale (logistic) & 0.958 & 0.719 & 0.745 & 0.779 \\
+NSGK (reference kernel) & 0.838 & 0.628 & 0.626 & 0.652 \\
+Pooled-embedding kNN & 0.953 & 0.945 & 0.764 & 0.834 \\
+Pooled-embedding RBF-SVM & 0.987 & 0.969 & 0.841 & 0.904 \\
+Mean adjacent cosine & 0.869 & 0.447 & 0.665 & 0.697 \\
+Length/style only & 0.975 & 0.712 & 0.526 & 0.636 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Public-benchmark AUROC by dataset (1{,}000/class), each dataset calibrated and tested on its own split.}
+\label{tab:public-full}
+\end{table*}

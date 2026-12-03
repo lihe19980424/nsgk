@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Subset} & \textbf{H/M} & \textbf{MS-rank} & \textbf{NSGK-kern} & \textbf{Len-only} \\
+\midrule
+\multicolumn{5}{l}{\emph{Section type}} \\
+\quad experiments & 107/107 & 0.973 & 0.951 & 0.941 \\
+\quad introduction & 107/107 & 0.948 & 0.932 & 0.911 \\
+\quad method & 107/107 & 0.939 & 0.893 & 0.866 \\
+\midrule
+\multicolumn{5}{l}{\emph{Field}} \\
+\quad biology & 18/18 & 0.988 & 0.954 & 0.957 \\
+\quad chemistry & 9/9 & 0.951 & 0.877 & 0.840 \\
+\quad cv & 54/54 & 0.953 & 0.933 & 0.889 \\
+\quad databases & 15/15 & 0.978 & 1.000 & 0.933 \\
+\quad math & 18/18 & 0.985 & 0.960 & 0.917 \\
+\quad ml & 45/45 & 0.933 & 0.869 & 0.825 \\
+\quad nlp & 54/54 & 0.942 & 0.908 & 0.918 \\
+\quad other\_oa & 15/15 & 0.987 & 0.987 & 0.991 \\
+\quad physics & 18/18 & 0.935 & 0.917 & 0.917 \\
+\quad robotics\_hci & 18/18 & 0.880 & 0.852 & 0.836 \\
+\quad se & 15/15 & 0.964 & 0.911 & 0.924 \\
+\quad security & 18/18 & 0.886 & 0.877 & 0.827 \\
+\quad systems & 24/24 & 0.960 & 0.950 & 0.962 \\
+\midrule
+\multicolumn{5}{l}{\emph{Length bucket}} \\
+\quad Short & 46/170 & 0.862 & 0.668 & 0.534 \\
+\quad Medium & 77/149 & 0.923 & 0.908 & 0.884 \\
+\quad Long & 198/2 & 1.000 & 0.975 & 0.957 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out AUROC by section, field, and length bucket on the placeholder-cleaned Llama track. Length buckets use the submitted boundaries (443 and 753 words).}
+\label{tab:strat-clean}
+\end{table}

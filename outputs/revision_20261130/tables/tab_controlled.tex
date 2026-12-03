@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{3}{c}{Generator} & \\
+\cmidrule(lr){3-5}
+Method & Domain & Claude & Gemini & GPT4 & Avg. \\
+\midrule
+NSGK-MultiScale (rank fusion) & ArXiv & 0.810 & 0.752 & 0.897 & 0.820 \\
+NSGK-MultiScale (rank fusion) & WritingPrompts & 0.913 & 0.758 & 0.848 & 0.840 \\
+NSGK-MultiScale (rank fusion) & XSum & 0.854 & 0.703 & 0.781 & 0.779 \\
+\midrule
+NSGK (reference kernel) & ArXiv & 0.725 & 0.698 & 0.858 & 0.760 \\
+NSGK (reference kernel) & WritingPrompts & 0.888 & 0.705 & 0.747 & 0.780 \\
+NSGK (reference kernel) & XSum & 0.822 & 0.674 & 0.776 & 0.757 \\
+\midrule
+Pooled-embedding kNN & ArXiv & 0.986 & 0.949 & 0.988 & 0.974 \\
+Pooled-embedding kNN & WritingPrompts & 0.951 & 0.962 & 0.960 & 0.958 \\
+Pooled-embedding kNN & XSum & 0.889 & 0.924 & 0.958 & 0.924 \\
+\midrule
+Pooled-embedding RBF-SVM & ArXiv & 0.994 & 0.973 & 0.993 & 0.987 \\
+Pooled-embedding RBF-SVM & WritingPrompts & 0.977 & 0.979 & 0.983 & 0.980 \\
+Pooled-embedding RBF-SVM & XSum & 0.986 & 0.991 & 0.989 & 0.989 \\
+\midrule
+Length/style only & ArXiv & 0.662 & 0.627 & 0.903 & 0.731 \\
+Length/style only & WritingPrompts & 0.895 & 0.696 & 0.758 & 0.783 \\
+Length/style only & XSum & 0.765 & 0.714 & 0.579 & 0.686 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Controlled corpus, AUROC per domain and generator. Each cell has its own references and calibration; both sides are subset from the same split.}
+\label{tab:controlled}
+\end{table*}

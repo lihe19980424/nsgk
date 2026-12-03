@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Corpus & Method & 5 & 10 & 20 & 40 & 80 \\
+\midrule
+HAWT-Acad (Llama-3) & NSGK kernel & 0.916 & 0.919 & 0.919 & 0.919 & 0.918 \\
+ & MS-rank & 0.946 & 0.945 & 0.946 & 0.946 & 0.948 \\
+\midrule
+HAWT-Acad (agent) & NSGK kernel & 0.899 & 0.881 & 0.873 & 0.870 & 0.875 \\
+ & MS-rank & 0.800 & 0.780 & 0.788 & 0.786 & 0.793 \\
+\midrule
+Controlled (pooled) & NSGK kernel & 0.562 & 0.498 & 0.604 & 0.568 & 0.632 \\
+ & MS-rank & 0.580 & 0.554 & 0.636 & 0.593 & 0.648 \\
+\midrule
+Public (pooled) & NSGK kernel & 0.575 & 0.559 & 0.595 & 0.604 & 0.650 \\
+ & MS-rank & 0.504 & 0.569 & 0.568 & 0.592 & 0.634 \\
+\bottomrule
+\end{tabular}
+}
+\caption{AUROC as the reference bank shrinks. Training references per class for the kernel; calibration papers per class (three sections each) for the multi-scale fusion. Values are means over five draws.}
+\label{tab:refsize}
+\end{table}

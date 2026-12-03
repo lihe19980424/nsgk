@@ -1,0 +1,20 @@
+[
+  {
+    "corpus": "legacy_draft",
+    "source_groups": 30,
+    "ai_documents": 30,
+    "missing": []
+  },
+  {
+    "corpus": "new_draft",
+    "source_groups": 30,
+    "ai_documents": 76,
+    "missing": []
+  },
+  {
+    "corpus": "new_revised",
+    "source_groups": 30,
+    "ai_documents": 76,
+    "missing": []
+  }
+]

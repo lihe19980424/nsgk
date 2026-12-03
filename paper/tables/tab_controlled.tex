@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{3}{c}{Generator} & \\
+\cmidrule(lr){3-5}
+Method & Domain & Claude & Gemini & GPT4 & Avg. \\
+\midrule
+\multirow{3}{*}{kNN (pooled)} & ArXiv & 0.986 & 0.949 & 0.988 & 0.974 \\
+ & WritingPrompts & 0.951 & 0.962 & 0.960 & 0.958 \\
+ & XSum & 0.889 & 0.924 & 0.958 & 0.924 \\
+\midrule
+\multirow{3}{*}{RBF-SVM (pooled)} & ArXiv & 0.994 & 0.973 & 0.993 & 0.987 \\
+ & WritingPrompts & 0.977 & 0.979 & 0.983 & 0.980 \\
+ & XSum & 0.986 & 0.991 & 0.989 & 0.989 \\
+\midrule
+\multirow{3}{*}{Length/style} & ArXiv & 0.662 & 0.627 & 0.903 & 0.731 \\
+ & WritingPrompts & 0.895 & 0.696 & 0.758 & 0.783 \\
+ & XSum & 0.765 & 0.714 & 0.579 & 0.686 \\
+\bottomrule
+\end{tabular}
+\caption{Controlled corpus, reference-matched baselines: AUROC per domain and generator. Each cell has its own references and calibration; both sides are subset from the same split.}
+\label{tab:controlled}
+\end{table}

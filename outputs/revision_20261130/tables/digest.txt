@@ -1,0 +1,40 @@
+## hawt_llama  counts={'ref': 1608, 'cal': 804, 'test': 642}
+  ms_rank        AUC=0.947 [0.931, 0.963] paper=0.997 TPR@1%=0.218 TPR@5%=0.626
+  ms_vote        AUC=0.952 [0.935, 0.967] paper=0.999 TPR@1%=0.000 TPR@5%=0.720
+  ms_logistic    AUC=0.962 [0.948, 0.975] paper=0.997 TPR@1%=0.492 TPR@5%=0.710
+  nsgk_kernel    AUC=0.919 [0.894, 0.942] paper=0.984 TPR@1%=0.084 TPR@5%=0.377
+  pooled_knn     AUC=0.976 [0.964, 0.986] paper=1.0 TPR@1%=0.670 TPR@5%=0.763
+  pooled_svm     AUC=0.998 [0.996, 0.999] paper=1.0 TPR@1%=0.944 TPR@5%=0.981
+  adjacent       AUC=0.846 [0.816, 0.877] paper=0.938 TPR@1%=0.115 TPR@5%=0.302
+  length_only    AUC=0.898 [0.869, 0.925] paper=0.972 TPR@1%=0.000 TPR@5%=0.134
+## hawt_agent  counts={'ref': 1608, 'cal': 804, 'test': 642}
+  ms_rank        AUC=0.791 [0.753, 0.832] paper=0.904 TPR@1%=0.006 TPR@5%=0.072
+  ms_vote        AUC=0.852 [0.823, 0.883] paper=0.954 TPR@1%=0.019 TPR@5%=0.364
+  ms_logistic    AUC=0.873 [0.843, 0.9] paper=0.967 TPR@1%=0.000 TPR@5%=0.408
+  nsgk_kernel    AUC=0.869 [0.837, 0.899] paper=0.984 TPR@1%=0.106 TPR@5%=0.283
+  pooled_knn     AUC=0.998 [0.995, 1.0] paper=1.0 TPR@1%=1.000 TPR@5%=1.000
+  pooled_svm     AUC=1.000 [1.0, 1.0] paper=1.0 TPR@1%=1.000 TPR@5%=1.000
+  adjacent       AUC=0.714 [0.673, 0.759] paper=0.805 TPR@1%=0.000 TPR@5%=0.019
+  length_only    AUC=0.783 [0.742, 0.824] paper=0.926 TPR@1%=0.000 TPR@5%=0.000
+## public  counts={'ref': 3200, 'cal': 1600, 'test': 3200}
+  ms_rank        AUC=0.648 [0.63, 0.667] paper=None TPR@1%=0.017 TPR@5%=0.100
+  ms_vote        AUC=0.624 [0.604, 0.642] paper=None TPR@1%=0.009 TPR@5%=0.058
+  ms_logistic    AUC=0.723 [0.706, 0.741] paper=None TPR@1%=0.036 TPR@5%=0.171
+  nsgk_kernel    AUC=0.674 [0.657, 0.693] paper=None TPR@1%=0.018 TPR@5%=0.118
+  pooled_knn     AUC=0.867 [0.854, 0.879] paper=None TPR@1%=0.259 TPR@5%=0.512
+  pooled_svm     AUC=0.929 [0.92, 0.938] paper=None TPR@1%=0.383 TPR@5%=0.646
+  adjacent       AUC=0.507 [0.487, 0.527] paper=None TPR@1%=0.016 TPR@5%=0.037
+  length_only    AUC=0.741 [0.724, 0.757] paper=None TPR@1%=0.000 TPR@5%=0.072
+## controlled  counts={'ref': 1920, 'cal': 960, 'test': 1920}
+  ms_rank        AUC=0.651 [0.624, 0.68] paper=None TPR@1%=0.036 TPR@5%=0.147
+  ms_vote        AUC=0.629 [0.599, 0.658] paper=None TPR@1%=0.028 TPR@5%=0.121
+  ms_logistic    AUC=0.665 [0.636, 0.695] paper=None TPR@1%=0.026 TPR@5%=0.148
+  nsgk_kernel    AUC=0.633 [0.604, 0.661] paper=None TPR@1%=0.037 TPR@5%=0.089
+  pooled_knn     AUC=0.951 [0.939, 0.96] paper=None TPR@1%=0.000 TPR@5%=0.570
+  pooled_svm     AUC=0.982 [0.976, 0.988] paper=None TPR@1%=0.812 TPR@5%=0.906
+  adjacent       AUC=0.612 [0.583, 0.641] paper=None TPR@1%=0.055 TPR@5%=0.150
+  length_only    AUC=0.639 [0.611, 0.67] paper=None TPR@1%=0.051 TPR@5%=0.179
+## shuffle
+hawt_llama: original=0.947, shuffled-query=0.945, shuffled-all=0.946 (n=642)
+hawt_agent: original=0.791, shuffled-query=0.754, shuffled-all=0.775 (n=642)
+

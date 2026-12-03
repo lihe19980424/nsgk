@@ -1,0 +1,51 @@
+{
+  "name": "HAWT-Acad 509",
+  "release": "1.0-public-metadata",
+  "description": "Paper-disjoint paired benchmark of 509 open-access papers (3 sections each, two generators). This public release contains metadata and SHA-256 fingerprints only; the source text is not redistributed.",
+  "license": {
+    "metadata": "CC BY 4.0",
+    "source_text": "not included; original paper licenses apply"
+  },
+  "counts": {
+    "papers": 509,
+    "samples": 3054,
+    "by_generator": {
+      "gpt5_codex_agent": 1527,
+      "llama3_8b_instruct": 1527
+    },
+    "by_section": {
+      "experiments": 1018,
+      "introduction": 1018,
+      "method": 1018
+    },
+    "by_field": {
+      "systems": 240,
+      "other_oa": 132,
+      "se": 126,
+      "robotics_hci": 174,
+      "nlp": 540,
+      "databases": 144,
+      "security": 162,
+      "cv": 522,
+      "physics": 156,
+      "ml": 432,
+      "biology": 168,
+      "chemistry": 90,
+      "math": 168
+    },
+    "by_split_role": {
+      "calib": 2412,
+      "test": 642
+    },
+    "papers_by_split_role": {
+      "calib": 402,
+      "test": 107
+    }
+  },
+  "files": {
+    "metadata.jsonl": "acce08cc1fdaa8aa19d33e560d83c9d978c906d76010f154859e38c3ea1c2fea",
+    "paper_index.jsonl": "43b4c116a0c439a763a31e664b432bb83b703a693675de1ee2ea44922f9d38bc",
+    "splits/paper_split.jsonl": "36d0566e6f1a87b97319a70701ed74001b8e159ae543a5a10413e11b969663eb"
+  },
+  "verification": "Each record stores sha256 (exact UTF-8 bytes) and sha256_normalized (NFKC + collapsed whitespace + stripped) for the human section, AI reconstruction, and idea card. Run scripts/verify_human_sections.py against locally extracted text."
+}

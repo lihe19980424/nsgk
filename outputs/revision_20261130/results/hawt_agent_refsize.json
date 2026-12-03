@@ -1,0 +1,25 @@
+{
+  "corpus": "hawt_agent",
+  "sizes": {
+    "5": {
+      "nsgk_kernel": 0.899,
+      "ms_rank": 0.8
+    },
+    "10": {
+      "nsgk_kernel": 0.881,
+      "ms_rank": 0.78
+    },
+    "20": {
+      "nsgk_kernel": 0.873,
+      "ms_rank": 0.788
+    },
+    "40": {
+      "nsgk_kernel": 0.87,
+      "ms_rank": 0.786
+    },
+    "80": {
+      "nsgk_kernel": 0.875,
+      "ms_rank": 0.793
+    }
+  }
+}
