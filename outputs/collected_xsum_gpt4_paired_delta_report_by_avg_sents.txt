@@ -1,0 +1,34 @@
+Paired-delta (scheme B) by avg_sents
+====================================
+n_pairs=1600
+
+Overall (all pairs)
+---------------------
+  kappa_lvn_mean: win_rate=0.4950 tie_rate=0.0019 sign_acc=0.4959 mean_delta=-0.0016 std_delta=0.0849
+  kappa_lvn_std: win_rate=0.5025 tie_rate=0.0013 sign_acc=0.5031 mean_delta=0.0069 std_delta=0.1454
+  kappa_lvn_var: win_rate=0.5025 tie_rate=0.0006 sign_acc=0.5028 mean_delta=0.0060 std_delta=0.2361
+  spectral_entropy: win_rate=0.5800 tie_rate=0.0013 sign_acc=0.5806 mean_delta=0.1996 std_delta=0.8955
+  low_freq_energy_ratio: win_rate=0.0931 tie_rate=0.9062 sign_acc=0.5463 mean_delta=0.0456 std_delta=0.1738
+
+Stratified by avg n_sents_orig (quantile buckets) (3 buckets)
+--------------------------------------------------
+  bucket 0: n_pairs=459
+    kappa_lvn_mean: win_rate=0.5142 sign_acc=0.5174 mean_delta=0.0006
+    kappa_lvn_std: win_rate=0.5272 sign_acc=0.5294 mean_delta=0.0362
+    kappa_lvn_var: win_rate=0.5272 sign_acc=0.5283 mean_delta=0.0420
+    spectral_entropy: win_rate=0.9063 sign_acc=0.9085 mean_delta=0.9389
+    low_freq_energy_ratio: win_rate=0.0305 sign_acc=0.5153 mean_delta=0.0305
+
+  bucket 1: n_pairs=566
+    kappa_lvn_mean: win_rate=0.4965 sign_acc=0.4965 mean_delta=-0.0034
+    kappa_lvn_std: win_rate=0.4965 sign_acc=0.4965 mean_delta=-0.0056
+    kappa_lvn_var: win_rate=0.4965 sign_acc=0.4965 mean_delta=-0.0118
+    spectral_entropy: win_rate=0.7120 sign_acc=0.7120 mean_delta=0.3447
+    low_freq_energy_ratio: win_rate=0.0000 sign_acc=0.5000 mean_delta=0.0000
+
+  bucket 2: n_pairs=575
+    kappa_lvn_mean: win_rate=0.4783 sign_acc=0.4783 mean_delta=-0.0015
+    kappa_lvn_std: win_rate=0.4887 sign_acc=0.4887 mean_delta=-0.0043
+    kappa_lvn_var: win_rate=0.4887 sign_acc=0.4887 mean_delta=-0.0052
+    spectral_entropy: win_rate=0.1896 sign_acc=0.1896 mean_delta=-0.5333
+    low_freq_energy_ratio: win_rate=0.2348 sign_acc=0.6165 mean_delta=0.1027

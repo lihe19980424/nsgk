@@ -1,0 +1,59 @@
+GPABenchmark PHX-TASK1 (hum vs gpt) per-document feature report
+human_path=Data/GPABenchmark/PHX_TASK1/hum.json
+machine_path=Data/GPABenchmark/PHX_TASK1/gpt.json
+n_pairs=500
+embed_model=/home/lihe/models/compositional-bert-large-uncased
+
+Overall (all documents)
+=======================
+  kappa_lvn_mean: Cohen's d (machine-human)=0.0213 | AUROC(max sym)=0.5034 | hist_overlap=0.5580 (lower=more separable)
+  kappa_lvn_std: Cohen's d (machine-human)=0.0740 | AUROC(max sym)=0.5153 | hist_overlap=0.5800 (lower=more separable)
+  kappa_lvn_var: Cohen's d (machine-human)=0.0518 | AUROC(max sym)=0.5153 | hist_overlap=0.5520 (lower=more separable)
+  spectral_entropy: Cohen's d (machine-human)=1.2380 | AUROC(max sym)=0.7976 | hist_overlap=0.5260 (lower=more separable)
+  low_freq_energy_ratio: Cohen's d (machine-human)=0.1557 | AUROC(max sym)=0.8174 | hist_overlap=0.9880 (lower=more separable)
+
+Stratified by n_chars (3 buckets)
+--------------------------------------------------
+  bucket 0: n_human=298 n_machine=35
+    kappa_lvn_mean: d=0.0838 AUROC=0.5181
+    kappa_lvn_std: d=0.1898 AUROC=0.5213
+    kappa_lvn_var: d=0.2041 AUROC=0.5213
+    spectral_entropy: d=-0.0345 AUROC=0.5102
+    low_freq_energy_ratio: d=0.1511 AUROC=0.6285
+
+  bucket 1: n_human=151 n_machine=182
+    kappa_lvn_mean: d=0.0096 AUROC=0.5061
+    kappa_lvn_std: d=-0.0495 AUROC=0.5231
+    kappa_lvn_var: d=-0.0401 AUROC=0.5231
+    spectral_entropy: d=0.0071 AUROC=0.5010
+    low_freq_energy_ratio: d=nan AUROC=0.5093
+
+  bucket 2: n_human=51 n_machine=283
+    kappa_lvn_mean: d=-0.1262 AUROC=0.5295
+    kappa_lvn_std: d=0.2285 AUROC=0.5575
+    kappa_lvn_var: d=0.2339 AUROC=0.5575
+    spectral_entropy: d=1.3283 AUROC=0.7983
+    low_freq_energy_ratio: d=nan AUROC=0.8258
+
+Stratified by n_sents_orig (3 buckets)
+--------------------------------------------------
+  bucket 0: n_human=162 n_machine=9
+    kappa_lvn_mean: d=nan AUROC=0.5912
+    kappa_lvn_std: d=0.2003 AUROC=0.5617
+    kappa_lvn_var: d=0.2003 AUROC=0.5617
+    spectral_entropy: d=-0.2003 AUROC=0.5185
+    low_freq_energy_ratio: d=0.2003 AUROC=0.5185
+
+  bucket 1: n_human=240 n_machine=138
+    kappa_lvn_mean: d=0.0136 AUROC=0.5102
+    kappa_lvn_std: d=0.0856 AUROC=0.5129
+    kappa_lvn_var: d=0.0960 AUROC=0.5129
+    spectral_entropy: d=0.2395 AUROC=0.5663
+    low_freq_energy_ratio: d=nan AUROC=0.5705
+
+  bucket 2: n_human=98 n_machine=353
+    kappa_lvn_mean: d=0.0352 AUROC=0.5012
+    kappa_lvn_std: d=-0.0289 AUROC=0.5141
+    kappa_lvn_var: d=-0.0333 AUROC=0.5141
+    spectral_entropy: d=0.5870 AUROC=0.6732
+    low_freq_energy_ratio: d=nan AUROC=0.6675

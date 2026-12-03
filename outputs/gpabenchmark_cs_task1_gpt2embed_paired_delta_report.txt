@@ -1,0 +1,34 @@
+Paired-delta (scheme B) feature report
+======================================
+n_pairs=500
+
+Overall (all pairs)
+---------------------
+  kappa_lvn_mean: win_rate=0.4880 tie_rate=0.0520 sign_acc=0.5140 mean_delta=0.0096 std_delta=0.1503
+  kappa_lvn_std: win_rate=0.5220 tie_rate=0.0020 sign_acc=0.5230 mean_delta=0.0026 std_delta=0.1261
+  kappa_lvn_var: win_rate=0.5240 tie_rate=0.0000 sign_acc=0.5240 mean_delta=0.0020 std_delta=0.2489
+  spectral_entropy: win_rate=0.3260 tie_rate=0.0520 sign_acc=0.3520 mean_delta=-0.2237 std_delta=0.5719
+  low_freq_energy_ratio: win_rate=0.0000 tie_rate=1.0000 sign_acc=0.5000 mean_delta=-0.0000 std_delta=0.0000
+
+Stratified by avg n_chars (quantile buckets) (3 buckets)
+--------------------------------------------------
+  bucket 0: n_pairs=166
+    kappa_lvn_mean: win_rate=0.4277 sign_acc=0.4849 mean_delta=-0.0024
+    kappa_lvn_std: win_rate=0.5723 sign_acc=0.5753 mean_delta=0.0143
+    kappa_lvn_var: win_rate=0.5783 sign_acc=0.5783 mean_delta=0.0230
+    spectral_entropy: win_rate=0.1747 sign_acc=0.2319 mean_delta=-0.3978
+    low_freq_energy_ratio: win_rate=0.0000 sign_acc=0.5000 mean_delta=-0.0000
+
+  bucket 1: n_pairs=167
+    kappa_lvn_mean: win_rate=0.5210 sign_acc=0.5359 mean_delta=0.0164
+    kappa_lvn_std: win_rate=0.4970 sign_acc=0.4970 mean_delta=-0.0048
+    kappa_lvn_var: win_rate=0.4970 sign_acc=0.4970 mean_delta=-0.0131
+    spectral_entropy: win_rate=0.2635 sign_acc=0.2784 mean_delta=-0.3345
+    low_freq_energy_ratio: win_rate=0.0000 sign_acc=0.5000 mean_delta=-0.0000
+
+  bucket 2: n_pairs=167
+    kappa_lvn_mean: win_rate=0.5150 sign_acc=0.5210 mean_delta=0.0147
+    kappa_lvn_std: win_rate=0.4970 sign_acc=0.4970 mean_delta=-0.0015
+    kappa_lvn_var: win_rate=0.4970 sign_acc=0.4970 mean_delta=-0.0037
+    spectral_entropy: win_rate=0.5389 sign_acc=0.5449 mean_delta=0.0600
+    low_freq_energy_ratio: win_rate=0.0000 sign_acc=0.5000 mean_delta=0.0000

@@ -1,0 +1,36 @@
+OpenR1 cheat (solution vs verified_generation) per-document feature report
+human_path=Data/ModelScope/openr1_cheat_human.json
+machine_path=Data/ModelScope/openr1_cheat_machine.json
+n_pairs=200
+embed_model=/home/lihe/models/compositional-bert-large-uncased
+
+Overall (all documents)
+=======================
+  kappa_lvn_mean: Cohen's d (machine-human)=0.3008 | AUROC(max sym)=0.6788 | hist_overlap=0.3500 (lower=more separable)
+  kappa_lvn_std: Cohen's d (machine-human)=0.5601 | AUROC(max sym)=0.6521 | hist_overlap=0.6250 (lower=more separable)
+  kappa_lvn_var: Cohen's d (machine-human)=0.5799 | AUROC(max sym)=0.6521 | hist_overlap=0.5250 (lower=more separable)
+  spectral_entropy: Cohen's d (machine-human)=5.4160 | AUROC(max sym)=1.0000 | hist_overlap=0.0100 (lower=more separable)
+  low_freq_energy_ratio: Cohen's d (machine-human)=-2.7702 | AUROC(max sym)=0.8776 | hist_overlap=0.0250 (lower=more separable)
+
+Stratified by n_chars (3 buckets)
+--------------------------------------------------
+  bucket 0: skip (too few human=133 machine=0)
+  bucket 1: n_human=67 n_machine=66
+    kappa_lvn_mean: d=0.3085 AUROC=0.6513
+    kappa_lvn_std: d=0.0787 AUROC=0.5285
+    kappa_lvn_var: d=0.0257 AUROC=0.5285
+    spectral_entropy: d=3.7711 AUROC=0.9995
+    low_freq_energy_ratio: d=-3.3353 AUROC=0.9254
+
+  bucket 2: skip (too few human=0 machine=134)
+Stratified by n_sents_orig (3 buckets)
+--------------------------------------------------
+  bucket 0: skip (too few human=130 machine=0)
+  bucket 1: n_human=70 n_machine=64
+    kappa_lvn_mean: d=0.3430 AUROC=0.6451
+    kappa_lvn_std: d=0.0153 AUROC=0.5257
+    kappa_lvn_var: d=-0.0323 AUROC=0.5257
+    spectral_entropy: d=4.7517 AUROC=0.9996
+    low_freq_energy_ratio: d=-3.4042 AUROC=0.9230
+
+  bucket 2: skip (too few human=0 machine=136)
