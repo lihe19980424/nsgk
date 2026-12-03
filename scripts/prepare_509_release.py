@@ -213,16 +213,33 @@ def main() -> None:
     manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    card_path = out / "DATA_CARD.md"
+    card_src = BASE / "data" / "hawt_acad_509" / "DATA_CARD.md"
+    card_path.write_bytes(card_src.read_bytes())
+
+    readme_path = out / "README.md"
+    readme_path.write_text(
+        "# HAWT-Acad 509 — public metadata release\n\n"
+        "This archive contains no source text. `metadata.jsonl` stores one row\n"
+        "per paired sample with source URLs, split, labels, similarity\n"
+        "diagnostics, and SHA-256 fingerprints plus length statistics for the\n"
+        "human section, the AI reconstruction, and the idea card.\n\n"
+        "Verify a local extraction with `scripts/verify_human_sections.py` from\n"
+        "the NSGK repository. See `DATA_CARD.md` for licensing and intended use.\n",
+        encoding="utf-8",
+    )
+
     sums = out / "SHA256SUMS"
+    files = [meta_path, paper_path, split_path, manifest_path, card_path, readme_path]
     with sums.open("w", encoding="utf-8") as f:
-        for p in (meta_path, paper_path, split_path, manifest_path):
+        for p in files:
             f.write(f"{sha256_file(p)}  {p.relative_to(out)}\n")
 
     zip_path = args.zip
     if zip_path is None:
         zip_path = out.parent / "hawt_acad_509_public_metadata.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in (meta_path, paper_path, split_path, manifest_path, sums):
+        for p in files + [sums]:
             z.write(p, p.relative_to(out))
     print(f"wrote {out}")
     print(f"  samples={len(records)} papers={len(papers)}")
