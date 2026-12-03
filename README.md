@@ -79,8 +79,9 @@ verbatim spans. The public release therefore contains:
 - `splits/paper_split.jsonl` — paper-level calibration/test assignment;
 - `release_manifest.json` and `SHA256SUMS`.
 
-Download the archive from the GitHub **Releases** page of this repository and
-unzip it under `data/hawt_acad_509/release/`. To check locally extracted human
+Download [`data/hawt_acad_509/hawt_acad_509_public_metadata.zip`](data/hawt_acad_509/hawt_acad_509_public_metadata.zip)
+(or the archive on the Releases page) and unzip it under
+`data/hawt_acad_509/release/`. To check locally extracted human
 sections against the release:
 
 ```bash

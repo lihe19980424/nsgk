@@ -27,7 +27,9 @@ their terms.
 | `restricted/` | raw human/AI text for local experiments | no |
 | `internal` | symlink to the 800/5,000-paper internal corpora | no |
 
-Download the public archive from the repository's **Releases** page:
+Download the public archive from
+`data/hawt_acad_509/hawt_acad_509_public_metadata.zip` (or the **Releases**
+page):
 
 ```
 hawt_acad_509_public_metadata.zip
