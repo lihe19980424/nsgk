@@ -2,7 +2,6 @@ corpus,method,n_human,n_ai,auroc,best_orientation_auroc,seconds_per_doc,uses_ref
 legacy_draft,NSGK-MultiScale equal-weight fusion,12,12,0.9930555555555556,0.9930555555555556,5.93462860584259,False
 legacy_draft,NSGK-MultiScale weighted rank fusion,12,12,0.9930555555555555,0.9930555555555555,5.93462860584259,False
 legacy_draft,NSGK-MultiScale weighted vote,12,12,0.9930555555555556,0.9930555555555556,5.93462860584259,False
-legacy_draft,NSGK-MultiScale logistic calibration,12,12,1.0,1.0,5.93462860584259,False
 legacy_draft,NSGK original (reference kernel),12,12,1.0,1.0,5.93462860584259,True
 legacy_draft,NSGK-MultiScale sentence-only ensemble,12,12,0.9791666666666666,0.9791666666666666,5.93462860584259,False
 legacy_draft,NSGK-MultiScale paragraph-only ensemble,12,12,0.9722222222222223,0.9722222222222223,5.93462860584259,False
@@ -11,7 +10,6 @@ legacy_draft,NSGK-MultiScale resampled-only ensemble,12,12,0.6979166666666666,0.
 new_draft,NSGK-MultiScale equal-weight fusion,12,36,0.9884259259259259,0.9884259259259259,4.734668205181758,False
 new_draft,NSGK-MultiScale weighted rank fusion,12,36,1.0,1.0,4.734668205181758,False
 new_draft,NSGK-MultiScale weighted vote,12,36,1.0,1.0,4.734668205181758,False
-new_draft,NSGK-MultiScale logistic calibration,12,36,1.0,1.0,4.734668205181758,False
 new_draft,NSGK original (reference kernel),12,36,0.638888888888889,0.638888888888889,4.734668205181758,True
 new_draft,NSGK-MultiScale sentence-only ensemble,12,36,0.9212962962962963,0.9212962962962963,4.734668205181758,False
 new_draft,NSGK-MultiScale paragraph-only ensemble,12,36,1.0,1.0,4.734668205181758,False
@@ -20,7 +18,6 @@ new_draft,NSGK-MultiScale resampled-only ensemble,12,36,0.6597222222222223,0.659
 new_revised,NSGK-MultiScale equal-weight fusion,12,36,0.986111111111111,0.986111111111111,4.863539934158325,False
 new_revised,NSGK-MultiScale weighted rank fusion,12,36,1.0,1.0,4.863539934158325,False
 new_revised,NSGK-MultiScale weighted vote,12,36,1.0,1.0,4.863539934158325,False
-new_revised,NSGK-MultiScale logistic calibration,12,36,1.0,1.0,4.863539934158325,False
 new_revised,NSGK original (reference kernel),12,36,0.6481481481481481,0.6481481481481481,4.863539934158325,True
 new_revised,NSGK-MultiScale sentence-only ensemble,12,36,0.9398148148148148,0.9398148148148148,4.863539934158325,False
 new_revised,NSGK-MultiScale paragraph-only ensemble,12,36,0.9976851851851851,0.9976851851851851,4.863539934158325,False

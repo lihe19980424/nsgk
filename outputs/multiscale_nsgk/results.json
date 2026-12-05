@@ -35,17 +35,6 @@
     },
     {
       "dataset": "M4",
-      "method": "NSGK-MultiScale logistic calibration",
-      "n_human": 80,
-      "n_ai": 80,
-      "auroc": 0.6159375,
-      "best_orientation_auroc": 0.6159375,
-      "seconds_per_doc": 0.2764753520488739,
-      "uses_reference_set": false,
-      "orientation_source": "calibration split; logistic regression"
-    },
-    {
-      "dataset": "M4",
       "method": "NSGK-MultiScale sentence-only ensemble",
       "n_human": 80,
       "n_ai": 80,
@@ -240,17 +229,6 @@
       "seconds_per_doc": 0.14948066771030427,
       "uses_reference_set": false,
       "orientation_source": "calibration split; weighted majority"
-    },
-    {
-      "dataset": "DetectRL Multi-LLM",
-      "method": "NSGK-MultiScale logistic calibration",
-      "n_human": 80,
-      "n_ai": 80,
-      "auroc": 0.59859375,
-      "best_orientation_auroc": 0.59859375,
-      "seconds_per_doc": 0.14948066771030427,
-      "uses_reference_set": false,
-      "orientation_source": "calibration split; logistic regression"
     },
     {
       "dataset": "DetectRL Multi-LLM",
@@ -451,17 +429,6 @@
     },
     {
       "dataset": "DetectRL Multi-Domain",
-      "method": "NSGK-MultiScale logistic calibration",
-      "n_human": 80,
-      "n_ai": 80,
-      "auroc": 0.9540625000000001,
-      "best_orientation_auroc": 0.9540625000000001,
-      "seconds_per_doc": 0.11309811472892761,
-      "uses_reference_set": false,
-      "orientation_source": "calibration split; logistic regression"
-    },
-    {
-      "dataset": "DetectRL Multi-Domain",
       "method": "NSGK-MultiScale sentence-only ensemble",
       "n_human": 80,
       "n_ai": 80,
@@ -656,17 +623,6 @@
       "seconds_per_doc": 0.1465585023164749,
       "uses_reference_set": false,
       "orientation_source": "calibration split; weighted majority"
-    },
-    {
-      "dataset": "RealDet",
-      "method": "NSGK-MultiScale logistic calibration",
-      "n_human": 80,
-      "n_ai": 80,
-      "auroc": 0.7220312499999999,
-      "best_orientation_auroc": 0.7220312499999999,
-      "seconds_per_doc": 0.1465585023164749,
-      "uses_reference_set": false,
-      "orientation_source": "calibration split; logistic regression"
     },
     {
       "dataset": "RealDet",

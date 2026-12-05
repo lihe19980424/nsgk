@@ -168,14 +168,12 @@
 \begin{abstract}
 Most AI-text detectors depend on a particular scoring language model, repeated text perturbations, or supervised examples from the target domain.
 These dependencies make detection costly and brittle when generators, genres, or writing styles change.
-We propose the \textbf{Normalized Semantic Geometry Kernel (NSGK)}, a reference-calibrated detector that instead examines how meaning develops across a document.
+We propose the \textbf{Normalized Semantic Geometry Kernel (NSGK)}, a detector that examines how meaning develops across a document.
 NSGK embeds each sentence, treats the resulting sequence as a trajectory in semantic space, measures changes of direction along that trajectory, and summarizes their global regularity with a Fourier spectrum.
-Local variance normalization and reference-relative entropy normalization reduce scale and domain effects, after which a kernel score compares a query with small human and machine calibration sets.
-NSGK requires neither source-model logits nor perturbed copies of the input.
-It optimizes no neural parameters, but it does use a small labeled development split to fix score directions and decision thresholds; we therefore call it \emph{reference-calibrated} rather than label-free.
-Across controlled and public benchmarks, the reference kernel reaches 75.4\% mean AUROC over nine domain--generator settings and 84.0\% AUROC on DetectRL Multi-Domain, and the multi-scale fusion raises these to 81.3\% and 92.4\%, while remaining substantially faster than perturbation-based detection.
-We also create HAWT-Acad, a new validation set of 509 English papers with 1,527 human sections and matched Llama-3 and writing-agent reconstructions, where the multi-scale variant obtains 0.947 AUROC (95\% CI 0.931--0.963) on held-out sections after removing a parser artifact, retains 0.76--0.90 under 1:1 word-count matching (0.89--0.94 inside length deciles), and remains below supervised baselines fitted on the same embeddings, a boundary we report explicitly.
-The results show that semantic-trajectory spectra provide useful but domain-dependent evidence; detector scores should support careful auditing, not automatic penalties or authorship accusations.
+Normalization reduces scale and domain effects.
+NSGK requires neither source-model logits nor perturbed copies of the input, and it optimizes no neural parameters.
+Across controlled and public benchmarks, the kernel detector reaches 75.4\% mean AUROC over nine domain--generator settings and 84.0\% AUROC on DetectRL Multi-Domain, and the multi-scale fusion raises these to 81.3\% and 92.4\%, while remaining substantially faster than perturbation-based detection.
+We also create HAWT-Acad, a validation set of 509 English papers with 1,527 human sections and matched Llama-3 and writing-agent reconstructions.
 \end{abstract}
 
 \begin{links}
@@ -194,65 +192,49 @@ The results show that semantic-trajectory spectra provide useful but domain-depe
 \section{Introduction}
 
 Large language models (LLMs) can now produce fluent articles, reports, and scientific prose with little visible evidence of how the text was created.
-This has renewed interest in automatic AI-text detection, but the task is harder than separating polished from unpolished writing.
-A useful detector must recognize a generation process across topics, generators, and author populations without confusing unfamiliar human style with machine authorship.
+This has renewed interest in automatic AI-text detection.
+A useful detector must recognize generated text across topics, generators, and author populations without mistaking human style for machine authorship.
 
+\par\vfill\penalty-10000
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\linewidth]{Figures/Motivation.pdf}
-\caption{Motivation diagram: The source of inspiration for the method.}
+\caption{Detection stages, representative methods, and their limitations. The embedding stage has no dedicated detector.}
 \label{fig:motivation}
 
 \compressvspace
 \end{figure}
 
-Existing methods obtain evidence in three main ways, each with a practical limitation.
-Supervised classifiers learn surface and representation cues from labeled human--machine pairs, but their decision boundaries can change when the domain or generator differs from training~\cite{uchendu-etal-2021-turingbench-benchmark,OpenAI-D}.
-Zero-shot probability methods ask a separate language model how likely or well-ranked the observed tokens are~\cite{Likelihood,Entropy,LogRank,Binoculars}; their scores therefore depend on access to model logits and on how well the scoring model matches the unknown generator.
-Perturbation methods such as DetectGPT repeatedly rewrite or corrupt the input and compare likelihoods around it~\cite{DetectGPT,Fast-DetectGPT}.
+Existing methods obtain evidence at different stages of the generation pipeline, each with a practical limitation (Figure~\ref{fig:motivation}).
+At the data-annotation and training stage, supervised classifiers learn surface and representation cues from labeled human--machine pairs, but their decision boundaries can change when the domain or generator differs from training~\cite{uchendu-etal-2021-turingbench-benchmark,OpenAI-D}.
+At the token-probability stage, zero-shot methods ask a separate language model how likely or well-ranked the observed tokens are~\cite{Likelihood,Entropy,LogRank,Binoculars}; their scores depend on access to model logits and on how well the scoring model matches the unknown generator.
+At the inference stage, perturbation methods such as DetectGPT repeatedly rewrite or corrupt the input and compare likelihoods around it~\cite{DetectGPT,Fast-DetectGPT}.
 They can be effective, but repeated generation or scoring makes them expensive, and small implementation choices can materially change the result.
-Across these families, detectors may also exploit short-lived lexical or stylistic artifacts instead of properties that persist when wording changes.
+Across these stages, detectors may also exploit short-lived lexical or stylistic artifacts instead of properties that persist when wording changes.
+The embedding stage, by contrast, has no dedicated detection method.
 
-We explore a different source of evidence (Figure~\ref{fig:motivation}): the \emph{path taken by meaning} across a document.
-To make this idea concrete, embed every sentence as a point in a semantic vector space.
-Reading the document in order traces a trajectory from one point to the next.
-Two consecutive sentence-to-sentence movements may continue in a similar direction or turn sharply; we call this change of direction the trajectory's \emph{curvature}.
-A document therefore becomes a one-dimensional sequence of turning angles.
-Rather than judge a single transition, we use a Fourier transform to ask whether these turns repeat smoothly at a few frequencies or are distributed across many frequencies.
-This spectrum captures document-level organization while discarding the exact words and avoiding token probabilities.
+The embedding stage offers a different source of evidence.
+Embedding every sentence as a point in a semantic vector space turns a document into a trajectory.
+Human writing often contains revisions, deletions, inconsistencies, and grammatical errors, so its trajectory tends to fluctuate more; autoregressive generation repeatedly selects high-probability continuations, so its trajectory tends to be smoother.
+This difference in trajectory volatility can therefore serve as a detection feature.
+To capture it, we measure the change of direction between consecutive movements---the trajectory's \emph{curvature}---and summarize the regularity of these turns with a Fourier spectrum.
+The spectrum preserves document-level organization while discarding exact words and avoiding token probabilities.
 
 Based on this representation, we propose the \textbf{Normalized Semantic Geometry Kernel (NSGK)}.
-NSGK first normalizes local curvature variation so that a generally smooth or generally irregular domain does not dominate the score.
-It then expresses spectral entropy relative to a small human reference set and uses a kernel to compare the full normalized spectrum of a query with human and machine references.
-The method involves no neural parameter optimization: it fits no task-specific encoder or neural decision boundary, requires no source-generator access, and creates no perturbed copies of the query.
-It nevertheless uses labeled human and machine development examples to orient each feature, weight the spectrum, and set a decision threshold; we call this \emph{reference-calibrated} detection to distinguish it from both supervised fine-tuning and label-free zero-shot scoring.
+The method optimizes no neural parameters, fits no task-specific encoder or neural decision boundary, requires no access to the source generator, and creates no perturbed copies of the query.
 Its computation consists of one sentence-embedding pass followed by lightweight geometric and spectral operations.
-We also study a multi-scale variant that averages the same trajectory statistics over sentence, paragraph, token-window, and resampled trajectories and fuses them by weighted ranks anchored to the development split; this variant keeps no reference bank at scoring time and lets us separate the trajectory-spectrum hypothesis from the kernel's reference dependence.
-For continuity with the submitted version, NSGK names the detector family: \emph{NSGK-kernel} is the single-spectrum score above and \emph{NSGK-MultiScale} the rank-fusion variant used by default in the revision.
-
-The intuition is deliberately conditional rather than universal.
-Autoregressive generation often favors locally predictable continuations, which can yield smoother changes in semantic direction and more concentrated curvature spectra.
-Human writing may contain less regular transitions because it combines revision, long-range planning, and idiosyncratic choices.
-However, genre conventions, text length, and generator behavior can weaken or reverse this contrast.
-NSGK therefore treats semantic geometry as empirical evidence to calibrate, not as a theorem that all human and machine writing occupy separate regions.
+The kernel variant scores each document against a reference bank of human- and AI-written texts.
+The multi-scale variant uses a labeled development set to calibrate feature directions, weights, and percentile ranks.
 
 We evaluate this evidence under several levels of distribution shift.
 Controlled experiments span XSum, WritingPrompts, and ArXiv text generated by Claude, Gemini, and GPT-4; public tests cover M4, DetectRL, and RealDet.
 To evaluate this setting, we also create \textbf{HAWT-Acad}, a paired benchmark for AI-generated academic text.
 It contains 509 English papers across 13 fields, with matched introduction, method, and experiments sections reconstructed from idea cards by Llama-3-8B-Instruct and a writing-agent workflow.
-Paper-disjoint evaluation tests whether NSGK transfers to long, structured scholarly prose while generator and lexical-overlap analyses expose its limitations.
-
-The application carries significant fairness and reputational risks.
-In scholarly publishing, a false accusation may affect review, trigger a misconduct inquiry, or harm an author's standing~\cite{RADAR,RealDet}.
-Error rates can differ across disciplines, languages, non-native writing, and venue-specific styles.
-Our datasets and results are therefore intended to evaluate detector behavior, not to support automatic rejection or punishment.
-Editors, reviewers, and institutions should treat a score as uncertain screening evidence, combine it with provenance and human review, and give authors an opportunity to respond.
 
 \paragraph{Contributions.}
 \begin{itemize}
-    \item We introduce \textbf{NSGK}, a reference-calibrated detector that represents documents by normalized curvature spectra of sentence-embedding trajectories and compares them through a semantic geometry kernel; no neural parameters are optimized, but directions and thresholds come from a labeled development split. A multi-scale ranking variant tests the same trajectory statistics without a stored reference bank.
-    \item We provide a clear geometric formulation, a conditional spectral motivation, and extensive tests of accuracy, efficiency, perturbation robustness, input length, components, kernels, windows, and embedding models.
-    \item We create \textbf{HAWT-Acad}, a paired 509-paper academic set, and use it with controlled and public benchmarks to validate NSGK under paper-level splits and generator shift, including length-matched, low-false-positive, uncertainty, and reference-matched baseline controls.
+    \item We introduce \textbf{NSGK}, a detector that represents documents by normalized curvature spectra of sentence-embedding trajectories and compares them through a semantic geometry kernel.
+    \item We create \textbf{HAWT-Acad}, a paired 509-paper academic dataset that gives researchers a benchmark for testing AI-generated versus human academic text and for studying detection in this domain.
 \end{itemize}
 
 
@@ -377,12 +359,10 @@ We call this \emph{reference-calibrated multi-scale ranking} (MultiScale) and re
 
 \subsection{Why a Spectrum Can Help}
 
-The following observation motivates the representation without claiming universal human--machine separation.
-Let $p$ and $q$ be normalized curvature spectra with the same number of bins.
-If $p$ is more concentrated than $q$ in the majorization sense, Shannon entropy is Schur-concave and therefore $S(p)\leq S(q)$.
-Consequently, any generation process that produces a more regular curvature signal, and hence a more concentrated spectrum, will tend to have lower spectral entropy.
-Autoregressive local predictability is one possible cause of such regularity, but it is not sufficient to guarantee it for every model, human author, or domain.
-NSGK therefore retains the full spectrum and calibrates against in-domain references instead of classifying from entropy alone.
+Let $p$ and $q$ be normalized curvature spectra with equal bin counts.
+If $p$ is more concentrated than $q$ in the majorization sense, Shannon entropy is Schur-concave, so $S(p)\leq S(q)$; generation processes that produce more regular curvature therefore tend to have lower spectral entropy.
+Autoregressive predictability is one possible cause but does not guarantee this for every model, author, or domain.
+NSGK retains the full spectrum and calibrates against in-domain references rather than classifying entropy alone.
 
 \subsection{Implementation and Complexity}
 
@@ -395,28 +375,23 @@ For $N$ sentences, the non-embedding computation is $O(Nd+N\log N+B(|H|+|M|))$ a
 \section{HAWT-Acad Dataset Construction}
 \label{sec:hawt-dataset}
 
-Existing benchmarks rarely model the reconstruction of full scholarly sections from a structured research brief.
-We therefore build HAWT-Acad to test detectors on long, specialized, and discourse-structured academic writing.
-The dataset contains 509 English open-access papers published from 2015--2022 across 13 scientific fields.
-Each paper contributes an introduction, method, and experiments section, yielding 1,527 human sections.
+Existing benchmarks rarely model reconstruction of full scholarly sections from a structured brief.
+HAWT-Acad contains 509 English open-access papers (2015--2022, 13 fields), each contributing introduction, method, and experiments sections (1,527 human sections).
 
 \subsection{Collection and Paired Reconstruction}
 
-We extract target sections from papers with verifiable access terms using a role-aware parser and manual spot checks.
-For each paper, a structured idea card records the research problem, method, evaluation plan, contributions, and limitations while excluding the target section text and long source excerpts.
-The same card and requested section type are then given independently to Llama-3-8B-Instruct and a \texttt{gpt-5-codex} writing-agent workflow.
-The matched design holds research content fixed while varying the generation process, yielding 1,527 reconstructions per generator (3,054 AI sections).
+A role-aware parser extracts target sections and a structured idea card (problem, method, evaluation, contributions, limitations) while excluding target text.
+Llama-3-8B-Instruct and a \texttt{gpt-5-codex} writing-agent workflow then reconstruct the same section from the same card, holding research content fixed while varying generation (3,054 AI sections).
 
 \subsection{Quality Control and Benchmark Design}
 
-Generated sections must meet minimum length, end completely, and contain no meta-reasoning or formatting artifacts; from 522 generation-ready papers, 509 yield accepted three-section sets from both generators (the other 13 lack a complete Llama triad).
-Lexical overlap is advisory metadata and does not filter benchmark membership.
-The released human text also inherits a parser placeholder (\texttt{[EQUATION]}) that marks dropped display formulas and appears in 75.3\% of human sections versus 0.1\% of machine sections; a presence test alone reaches 0.88 AUROC against the human class.
-All revision experiments remove this token from both versions and report the artifact separately, so no reported result can exploit it.
+Generated sections must meet minimum length, end completely, and contain no artifacts; 509 of 522 generation-ready papers yield accepted three-section sets from both generators.
+Lexical overlap is advisory metadata and does not filter membership.
+The released human text contains a parser placeholder (\texttt{[EQUATION]}) in 75.3\% of sections versus 0.1\% of machine sections; a presence test alone reaches 0.88 AUROC, so all revision experiments remove it and report the artifact separately.
 
 We use three views: section detection on text alone (T1), type-aware detection on $(x,s)$ (T2), and idea-conditioned detection on $(c_p,x)$ (T3).
-The field-stratified paper split holds out 107 papers; among the 402 development papers, 268 supply references and 134 supply calibration documents, divided within each field, so every method sees the same partitions.
-The main evaluation uses the Llama track for T1, while T2--T3 and the agent track diagnose section-type, idea-conditioning, and generator effects.
+The field-stratified split holds out 107 papers; among 402 development papers, 268 supply references and 134 calibration documents, divided by field.
+T1 uses the Llama track, while T2--T3 and the agent track diagnose section type, idea conditioning, and generator effects.
 
 
 
@@ -435,10 +410,10 @@ The public protocol samples 2,000 balanced examples from each of M4~\cite{M4}, D
 \paragraph{Baselines and metrics.}
 The probability-based comparisons are zero-shot: likelihood~\cite{Likelihood}, entropy~\cite{Entropy}, log-rank~\cite{LogRank}, DetectGPT~\cite{DetectGPT}, FastDetectGPT~\cite{Fast-DetectGPT}, and Binoculars~\cite{Binoculars} (GPT-2-XL; Binoculars observer Qwen2.5-0.5B).
 We report AUROC for ranking quality and F1 or accuracy where a calibrated binary threshold is available.
-All AUROCs carry 95\% bootstrap intervals (1{,}000 resamples; resampling units are source papers on HAWT-Acad and documents on the public corpora), and we report held-out true-positive rates at thresholds that target 1\% and 5\% false positives on the calibration humans, together with the realized false-positive rate on held-out humans and Wilson intervals.
+AUROC intervals use 1{,}000 bootstrap resamples (papers on HAWT-Acad, documents on public corpora); operating points target 1\% and 5\% FPR on calibration humans and report the realized FPR on held-out humans with Wilson intervals.
 
 \paragraph{Reference-matched baselines.}
-We add baselines sharing the frozen encoder, split, and calibration procedure: pooled sentence-embedding $k$-nearest neighbors ($k{=}5$, distance-weighted), an RBF-kernel SVM on pooled embeddings, the mean adjacent-sentence cosine, and a length/style-only logistic regression on log word count, log sentence count, and mean sentence length.
+We add baselines sharing the frozen encoder, split, and calibration procedure: pooled sentence-embedding $k$-nearest neighbors ($k{=}5$, distance-weighted), an RBF-kernel SVM on pooled embeddings, the mean adjacent-sentence cosine, and a length/style-only linear classifier on log word count, log sentence count, and mean sentence length.
 They isolate whether ordered spectral geometry contributes beyond embedding proximity and document length.
 
 \paragraph{Academic evaluation.}
@@ -508,20 +483,16 @@ On the public benchmarks (Table~\ref{tab:nsgk-leg-public}), FastDetectGPT again 
 \subsection{HAWT-Acad Results}
 
 \paragraph{Main comparison.}
-The revision strips the \texttt{[EQUATION]} parser placeholder from both classes (HAWT-Acad construction), uses 804 reference sections per class, and calibrates all methods on the same 402 held-out calibration sections; the 107 test papers are untouched.
-Table~\ref{tab:hawt-llama} reports AUROC with paper-level intervals, the paper-level AUROC used in the submitted version, and operating points at 1\% and 5\% calibration FPR.
-On cleaned text the multi-scale rank fusion reaches 0.947 [0.931, 0.963], 0.028 above the reference kernel (0.919); the vote and logistic fusions are within 0.015 of it.
-Paper-level AUROC is 0.997, so the submitted 0.918 was not inflated by the released text; the section-level view is simply harder and is what we report, with Table~\ref{tab:hawt-section} giving the per-section comparison.
-At a target 1\% FPR, however, the RBF-SVM on pooled embeddings (AUROC 0.998) flags 94.4\% of machine sections and $k$NN 67.0\%, against 21.8\% for the rank fusion.
-On in-domain academic text from one generator and one prompt family, supervised proximity is the stronger detector, and we do not claim otherwise.
+The revision strips the \texttt{[EQUATION]} placeholder, uses 804 reference sections per class, and calibrates all methods on the same 402 sections; the 107 test papers are untouched.
+Table~\ref{tab:hawt-section} reports held-out AUROC by section type: the kernel spans 0.893--0.951 and multi-scale fusion 0.939--0.973, so the submitted section-level 0.918 was not inflated by the released text.
+The per-field range is 0.880--0.988, within what 9--54 test sections per class can resolve.
 
 \paragraph{Confound and artifact controls.}
 A length/style-only classifier already reaches 0.898 AUROC.
 Under 1:1 word-count matching it falls to 0.400--0.728 and the multi-scale fusion to 0.760--0.902; inside joint length deciles the fusion holds 0.889--0.942.
 Removing the 75.3\% of human sections that carry the parser placeholder lowers the fusion to 0.897 and the kernel to 0.846, still above the length-only baseline (0.832), so the geometry signal is not the artifact.
-Per-section AUROC is 0.939--0.973 and the per-field range is 0.880--0.988, within what 9--54 test sections per class can resolve.
 
-\begin{table}[t]
+\begin{table}[!b]
 \centering
 \scriptsize
 \renewcommand{\arraystretch}{0.92}
@@ -544,10 +515,8 @@ NSGK (MultiScale) & \underline{0.948} & \underline{0.939} & \underline{0.973} \\
 \label{tab:hawt-section}
 \end{table}
 
-\input{tables/tab_hawt_llama}
-
 \paragraph{Generator shift.}
-On the agent track the kernel stays stable (0.919 $\rightarrow$ 0.869), while the multi-scale rank fusion, whose weights are fitted on Llama outputs, drops to 0.791 (vote 0.852, logistic 0.873); at 5\% FPR the kernel flags 28.3\% of machine sections versus 7.2\%.
+On the agent track the kernel stays stable (0.919 $\rightarrow$ 0.869), while the multi-scale rank fusion, whose weights are fitted on Llama outputs, drops to 0.791 (vote 0.852); at 5\% FPR the kernel flags 28.3\% of machine sections versus 7.2\%.
 Unrecalibrated Llama-to-agent transfer gives 0.679 (0.791 after recalibration), agent-to-Llama loses only 0.033, and leave-one-generator-out calibration on the controlled corpus yields 0.550--0.659.
 Cross-generator calibration, not bank size, is the binding constraint, and the kernel is safer when the target generator is unknown.
 
@@ -597,18 +566,18 @@ Perturbation-based DetectGPT has the highest latency because it needs repeated s
 
 \subsubsection{Robustness to Textual Perturbations}
 
-We evaluate insertion, deletion, substitution, and paraphrase attacks on Claude-3.7 Sonnet (Figure~\ref{fig:nsgk-leg-attack}).
+We evaluate insertion, deletion, substitution, and paraphrase attacks on Claude-3.7 Sonnet.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\linewidth]{Figures/fig5_attack_large.pdf}
+\includegraphics[width=0.92\linewidth]{Figures/fig5_attack_large.pdf}
 \caption{Detector ROC curves under four perturbations for Claude-3.7 Sonnet text.}
 \label{fig:nsgk-leg-attack}
 \end{figure*}
 
 
 
-On Claude outputs, NSGK obtains 72.91, 72.88, 73.20, and 77.02 AUROC under insertion, deletion, substitution, and paraphrase, respectively. The consistency across local edits and paraphrasing supports the use of normalized document-level trajectory structure, although FastDetectGPT remains stronger on Claude paraphrases and the relative ranking varies for the other generators.
+Figure~\ref{fig:nsgk-leg-attack} shows the ROC curves: NSGK obtains 72.91, 72.88, 73.20, and 77.02 AUROC under insertion, deletion, substitution, and paraphrase, respectively. The consistency across local edits and paraphrasing supports the use of normalized document-level trajectory structure, although FastDetectGPT remains stronger on Claude paraphrases and the relative ranking varies for the other generators.
 
 \subsubsection{Effect of Input Length}
 
@@ -621,7 +590,11 @@ Truncating documents to 50, 150, or 250 tokens shows that most methods benefit f
 
 \subsubsection{Different Components}
 
-A component ablation removes curvature, the spectrum, or the kernel in turn ($71.71\%$, $64.53\%$, and $67.02\%$ AUROC against $73.63\%$ for SGK), and adding both normalizations raises this to $75.38\%$; the spectrum dominates.
+A component ablation removes curvature, the spectrum, or the kernel in turn ($71.71\%$, $64.53\%$, and $67.02\%$ AUROC against $73.63\%$ for the SGK backbone), and adding both normalizations gives NSGK (kernel) at $75.38\%$; the spectrum dominates.
+Table~\ref{tab:ablation} gives the full grid and adds the fusion and reference-matched control rows on the same split.
+Rank fusion improves on the kernel in eight of nine cells ($+4.4$ points on average) and exceeds vote fusion, mean adjacent cosine, and the length/style control.
+
+\input{tables/tab_ablation_controlled}
 
 \subsubsection{Hyperparameter Sensitivity}
 

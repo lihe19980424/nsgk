@@ -6,9 +6,9 @@ Text Detection”** (AAAI 2027).
 NSGK compares the normalized spectra of sentence-embedding trajectories against a
 labeled development split. It is **reference-calibrated**, not fully
 reference-free: directions, weights, and thresholds come from the calibration
-split, and no neural parameters are optimized. `NSGK-MultiScale` is a rank fusion
-of ten trajectory statistics that needs no stored reference bank at scoring time,
-but its directions and weights are still fitted on the calibration split.
+split, and no neural parameters are optimized. `NSGK-MultiScale` combines ten
+trajectory statistics. Its directions, weights, and percentile anchors come
+from the calibration split.
 
 ## Repository layout
 
@@ -105,13 +105,27 @@ reproduced from the public release.
 ## Reproducing the paper
 
 ```bash
-python generated_run_table1.py        # Table 1
-python generated_run_table2.py        # Table 2
-python generated_run_ablation.py      # component ablation
-python generated_run_attack_eval.py   # perturbation robustness
-python generated_run_length_eval.py   # length sensitivity
+python generated_run_table1.py --run        # Table 1
+python generated_run_table2.py --run        # Table 2
+python generated_run_ablation.py --run      # component ablation
+python generated_run_attack_eval.py --run   # perturbation robustness
+python generated_run_length_eval.py --run   # length sensitivity
 python replot_final_figures.py        # Figures 3--5
 ```
+
+Table 4 combines the original component results with the controls and fusion
+variants run under the original 50/50 split:
+
+```bash
+python scripts/run_controlled_ablation_extra.py
+python scripts/make_ablation_table.py
+```
+
+`generated_run_visualization.py` produces the trajectory diagnostics, and
+`generated_run_embedding.py`, `generated_run_kernel.py`, and
+`generated_run_window.py` run the sensitivity sweeps. The additional analyses
+are available from `generated_run_table3.py`, `faidset_three_class_experiment.py`,
+`per_document_feature_analysis.py`, and `paired_delta_from_csv.py`.
 
 HAWT-Acad analyses are staged and cached:
 

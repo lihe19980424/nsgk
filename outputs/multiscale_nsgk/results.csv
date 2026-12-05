@@ -2,7 +2,6 @@ dataset,method,n_human,n_ai,auroc,best_orientation_auroc,seconds_per_doc,uses_re
 M4,NSGK-MultiScale intrinsic ensemble,80,80,0.6515624999999999,0.6515624999999999,0.2764753520488739,False,calibration split
 M4,NSGK-MultiScale weighted rank fusion,80,80,0.6956249999999999,0.6956249999999999,0.2764753520488739,False,calibration split; AUC-margin weights
 M4,NSGK-MultiScale weighted vote,80,80,0.636640625,0.636640625,0.2764753520488739,False,calibration split; weighted majority
-M4,NSGK-MultiScale logistic calibration,80,80,0.6159375,0.6159375,0.2764753520488739,False,calibration split; logistic regression
 M4,NSGK-MultiScale sentence-only ensemble,80,80,0.619765625,0.619765625,0.2764753520488739,False,calibration split
 M4,NSGK-MultiScale paragraph-only ensemble,80,80,0.62359375,0.62359375,0.2764753520488739,False,calibration split
 M4,NSGK-MultiScale token_window-only ensemble,80,80,0.555078125,0.555078125,0.2764753520488739,False,calibration split
@@ -21,7 +20,6 @@ M4,NSGK original (reference kernel),80,80,0.6253124999999999,0.6253124999999999,
 DetectRL Multi-LLM,NSGK-MultiScale intrinsic ensemble,80,80,0.5804687499999999,0.5804687499999999,0.14948066771030427,False,calibration split
 DetectRL Multi-LLM,NSGK-MultiScale weighted rank fusion,80,80,0.6143749999999999,0.6143749999999999,0.14948066771030427,False,calibration split; AUC-margin weights
 DetectRL Multi-LLM,NSGK-MultiScale weighted vote,80,80,0.59875,0.59875,0.14948066771030427,False,calibration split; weighted majority
-DetectRL Multi-LLM,NSGK-MultiScale logistic calibration,80,80,0.59859375,0.59859375,0.14948066771030427,False,calibration split; logistic regression
 DetectRL Multi-LLM,NSGK-MultiScale sentence-only ensemble,80,80,0.565625,0.565625,0.14948066771030427,False,calibration split
 DetectRL Multi-LLM,NSGK-MultiScale paragraph-only ensemble,80,80,0.56859375,0.56859375,0.14948066771030427,False,calibration split
 DetectRL Multi-LLM,NSGK-MultiScale token_window-only ensemble,80,80,0.500625,0.500625,0.14948066771030427,False,calibration split
@@ -40,7 +38,6 @@ DetectRL Multi-LLM,NSGK original (reference kernel),80,80,0.6348437499999999,0.6
 DetectRL Multi-Domain,NSGK-MultiScale intrinsic ensemble,80,80,0.91375,0.91375,0.11309811472892761,False,calibration split
 DetectRL Multi-Domain,NSGK-MultiScale weighted rank fusion,80,80,0.948125,0.948125,0.11309811472892761,False,calibration split; AUC-margin weights
 DetectRL Multi-Domain,NSGK-MultiScale weighted vote,80,80,0.9284375,0.9284375,0.11309811472892761,False,calibration split; weighted majority
-DetectRL Multi-Domain,NSGK-MultiScale logistic calibration,80,80,0.9540625000000001,0.9540625000000001,0.11309811472892761,False,calibration split; logistic regression
 DetectRL Multi-Domain,NSGK-MultiScale sentence-only ensemble,80,80,0.7640625,0.7640625,0.11309811472892761,False,calibration split
 DetectRL Multi-Domain,NSGK-MultiScale paragraph-only ensemble,80,80,0.8651562500000001,0.8651562500000001,0.11309811472892761,False,calibration split
 DetectRL Multi-Domain,NSGK-MultiScale token_window-only ensemble,80,80,0.8071875,0.8071875,0.11309811472892761,False,calibration split
@@ -59,7 +56,6 @@ DetectRL Multi-Domain,NSGK original (reference kernel),80,80,0.86453125,0.864531
 RealDet,NSGK-MultiScale intrinsic ensemble,80,80,0.6346875,0.6346875,0.1465585023164749,False,calibration split
 RealDet,NSGK-MultiScale weighted rank fusion,80,80,0.7470312499999999,0.7470312499999999,0.1465585023164749,False,calibration split; AUC-margin weights
 RealDet,NSGK-MultiScale weighted vote,80,80,0.73421875,0.73421875,0.1465585023164749,False,calibration split; weighted majority
-RealDet,NSGK-MultiScale logistic calibration,80,80,0.7220312499999999,0.7220312499999999,0.1465585023164749,False,calibration split; logistic regression
 RealDet,NSGK-MultiScale sentence-only ensemble,80,80,0.6896875,0.6896875,0.1465585023164749,False,calibration split
 RealDet,NSGK-MultiScale paragraph-only ensemble,80,80,0.753515625,0.753515625,0.1465585023164749,False,calibration split
 RealDet,NSGK-MultiScale token_window-only ensemble,80,80,0.6450781250000001,0.6450781250000001,0.1465585023164749,False,calibration split

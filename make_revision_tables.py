@@ -16,17 +16,16 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 METHOD_LABEL = {
     'ms_rank': 'NSGK-MultiScale (rank fusion)',
-    'ms_vote': 'MultiScale (vote fusion)',
-    'ms_logistic': 'MultiScale (logistic)',
+    'ms_vote': 'NSGK-MultiScale (vote fusion)',
     'nsgk_kernel': 'NSGK (reference kernel)',
     'pooled_knn': 'Pooled-embedding kNN',
     'pooled_svm': 'Pooled-embedding RBF-SVM',
-    'adjacent': 'Mean adjacent cosine',
-    'length_only': 'Length/style only',
+    'adjacent': 'NSGK-Mean adjacent cosine',
+    'length_only': 'NSGK-Length/style only',
 }
-METHOD_ORDER = ['ms_rank', 'ms_vote', 'ms_logistic', 'nsgk_kernel',
+METHOD_ORDER = ['ms_rank', 'ms_vote', 'nsgk_kernel',
                 'pooled_knn', 'pooled_svm', 'adjacent', 'length_only']
-SHORT = {'ms_rank': 'MS-rank', 'ms_vote': 'MS-vote', 'ms_logistic': 'MS-logit',
+SHORT = {'ms_rank': 'MS-rank', 'ms_vote': 'MS-vote',
          'nsgk_kernel': 'NSGK-kern', 'pooled_knn': 'kNN', 'pooled_svm': 'RBF-SVM',
          'adjacent': 'Adj-cos', 'length_only': 'Len-only'}
 

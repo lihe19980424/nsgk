@@ -63,6 +63,7 @@ from multiscale_nsgk_experiment import (  # noqa: E402
     calibration_fusion,
     resample,
     trajectory_features,
+    units,
 )
 
 OUT = BASE / 'outputs' / 'revision_20261130'
@@ -184,23 +185,6 @@ def nsgk_feature_from_emb(emb: np.ndarray):
     return spec.astype(float).tolist(), spectral_entropy(spec)
 
 
-def units(text: str, mode: str) -> List[str]:
-    raw = str(text).strip()
-    flat = re.sub(r'\s+', ' ', raw)
-    if mode == 'sentence':
-        xs = re.split(r'(?<=[.!?])\s+', flat)
-    elif mode == 'paragraph':
-        xs = [re.sub(r'\s+', ' ', x).strip() for x in re.split(r'\n\s*\n+', raw) if x.strip()]
-        if len(xs) < 2:
-            xs = [' '.join(flat.split()[i:i + 90]) for i in range(0, len(flat.split()), 90)]
-    elif mode == 'token_window':
-        words = flat.split()
-        xs = [' '.join(words[i:i + 64]) for i in range(0, len(words), 64)]
-    else:
-        xs = [flat]
-    return [x for x in xs if len(x.split()) >= 5]
-
-
 def extract_record(embedder, text: str) -> Dict:
     text = str(text)
     sents = simple_sentence_split(text)
@@ -215,7 +199,7 @@ def extract_record(embedder, text: str) -> Dict:
     if len(keep) >= 3:
         blocks['sentence'] = trajectory_features(emb[keep])
     for mode in ('paragraph', 'token_window'):
-        xs = units(text, mode)
+        xs = units(text, mode, minimum_chunk_words=5)
         if len(xs) >= 3:
             blocks[mode] = trajectory_features(embedder.encode(xs))
     if len(emb) >= 3:
@@ -483,19 +467,10 @@ def build_scores(recs, seed: int = 42):
     methods['ms_rank'] = rank_score
     methods['ms_vote'] = vote_score
 
-    # MultiScale logistic calibration with out-of-fold calibration scores.
-    F = feat_matrix(recs)
-    Fc = F[idx['cal']]
-    mu, sd = Fc.mean(0), Fc.std(0) + 1e-8
-    Fz, Fcz = (F - mu) / sd, (Fc - mu) / sd
-
+    # Logistic fit used by the length/style-only control below.
     def fit_logreg(X, y):
         m = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=seed).fit(X, y)
         return lambda Z: m.predict_proba(Z)[:, 1]
-
-    oof, allp = oof_scores(fit_logreg, Fcz, y_cal, Fz, seed)
-    ms_log = allp.copy(); ms_log[idx['cal']] = oof
-    methods['ms_logistic'] = ms_log
 
     # Original NSGK kernel.
     ref_h = [r for r in ref if r['role'] == 'human']

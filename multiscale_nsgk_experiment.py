@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Reference-free NSGK-MultiScale pilot on the public benchmarks.
+"""Explore multi-scale trajectory features and fusion on public benchmarks.
 
-The original NSGK implementation is intentionally untouched.  This script
-adds an intrinsic trajectory feature extractor: it uses sentence, paragraph,
-fixed-token and resampled trajectories, then reports feature-wise AUROC and a
-rank-averaged intrinsic ensemble.  No human/AI reference bank is used by the
-new method.  The original NSGK is evaluated on the same held-out documents
-with its reference-bank protocol for comparison.
+The calibrated fusion uses labeled development data for feature directions,
+weights, and percentile ranks. Pilot ensemble scores are reported separately.
 """
 from __future__ import annotations
 
@@ -16,7 +12,6 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
-from sklearn.linear_model import LogisticRegression
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
@@ -28,11 +23,12 @@ from detector_interface import (  # noqa: E402
 OUT_DIR = BASE / 'outputs' / 'multiscale_nsgk'
 
 
-def chunks(words: List[str], n: int) -> List[str]:
-    return [' '.join(words[i:i+n]) for i in range(0, len(words), n) if len(words[i:i+n]) >= 8]
+def chunks(words: List[str], size: int, minimum_words: int) -> List[str]:
+    return [' '.join(words[i:i + size]) for i in range(0, len(words), size)
+            if len(words[i:i + size]) >= minimum_words]
 
 
-def units(text: str, mode: str) -> List[str]:
+def units(text: str, mode: str, *, minimum_chunk_words: int = 8) -> List[str]:
     raw = text.strip()
     text = re.sub(r'\s+', ' ', raw)
     if mode == 'sentence':
@@ -40,9 +36,9 @@ def units(text: str, mode: str) -> List[str]:
     elif mode == 'paragraph':
         xs = [re.sub(r'\s+', ' ', x).strip() for x in re.split(r'\n\s*\n+', raw) if x.strip()]
         if len(xs) < 2:
-            xs = chunks(text.split(), 90)
+            xs = chunks(text.split(), 90, minimum_chunk_words)
     elif mode == 'token_window':
-        xs = chunks(text.split(), 64)
+        xs = chunks(text.split(), 64, minimum_chunk_words)
     else:
         xs = [text]
     return [x for x in xs if len(x.split()) >= 5]
@@ -193,14 +189,6 @@ def run(args):
         rows.append({'dataset':dataset,'method':'NSGK-MultiScale weighted rank fusion','n_human':len(h_eval),'n_ai':len(m_eval),'auroc':a,'best_orientation_auroc':b,'seconds_per_doc':elapsed/len(texts),'uses_reference_set':False,'orientation_source':'calibration split; AUC-margin weights'})
         a,b = auc(labels, vote_score)
         rows.append({'dataset':dataset,'method':'NSGK-MultiScale weighted vote','n_human':len(h_eval),'n_ai':len(m_eval),'auroc':a,'best_orientation_auroc':b,'seconds_per_doc':elapsed/len(texts),'uses_reference_set':False,'orientation_source':'calibration split; weighted majority'})
-        # Small classifier baseline: trained only on the calibration split and
-        # evaluated once on the held-out documents.
-        mu = cal_mat.mean(axis=0); sd = cal_mat.std(axis=0) + 1e-8
-        clf = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=args.seed)
-        clf.fit((cal_mat - mu) / sd, cal_labels)
-        clf_score = clf.predict_proba((mat - mu) / sd)[:, 1]
-        a,b = auc(labels, clf_score)
-        rows.append({'dataset':dataset,'method':'NSGK-MultiScale logistic calibration','n_human':len(h_eval),'n_ai':len(m_eval),'auroc':a,'best_orientation_auroc':b,'seconds_per_doc':elapsed/len(texts),'uses_reference_set':False,'orientation_source':'calibration split; logistic regression'})
         for mode in ('sentence','paragraph','token_window','resampled'):
             mode_mat = np.array([[mf.get(mode, {f: 0.0 for f in FEATURE_NAMES})[f] for f in FEATURE_NAMES] for mf in mode_feats])
             mode_cal = np.array([[cf.get(mode, {f: 0.0 for f in FEATURE_NAMES})[f] for f in FEATURE_NAMES] for cf in calib_feats])

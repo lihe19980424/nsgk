@@ -9,7 +9,6 @@ import argparse, csv, html, json, os, time
 from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
-from sklearn.linear_model import LogisticRegression
 from multiscale_nsgk_experiment import (FEATURE_NAMES, auc, calibration_fusion,
     extract_modes, get_cached_embedder, NSGKDetector, set_seed, rank_ensemble)
 
@@ -78,11 +77,10 @@ def run_one(name, humans, machines, embedder, seed):
         return np.array([[float(np.mean([b[f] for b in x.values() if f in b])) if x else 0.0 for f in FEATURE_NAMES] for x in fs])
     mat=matrix(mode_feats); cal_mat=matrix(cal_feats)
     dirs,w,rank_score,vote_score=calibration_fusion(cal_mat,cal_labels,mat)
-    mu=cal_mat.mean(0); sd=cal_mat.std(0)+1e-8; clf=LogisticRegression(max_iter=1000,class_weight='balanced',random_state=seed).fit((cal_mat-mu)/sd,cal_labels); log_score=clf.predict_proba((mat-mu)/sd)[:,1]
     rows=[]
     def add(method,score,ref=False):
         a,b=auc(labels,score); rows.append({'corpus':name,'method':method,'n_human':len(h_eval),'n_ai':len(m_eval),'auroc':a,'best_orientation_auroc':b,'seconds_per_doc':elapsed/len(texts),'uses_reference_set':ref})
-    add('NSGK-MultiScale equal-weight fusion',rank_ensemble(mat,dirs)); add('NSGK-MultiScale weighted rank fusion',rank_score); add('NSGK-MultiScale weighted vote',vote_score); add('NSGK-MultiScale logistic calibration',log_score)
+    add('NSGK-MultiScale equal-weight fusion',rank_ensemble(mat,dirs)); add('NSGK-MultiScale weighted rank fusion',rank_score); add('NSGK-MultiScale weighted vote',vote_score)
     # Original reference-kernel baseline, trained only on source groups in ref.
     det=NSGKDetector(embed_model_name='/home/lihe/models/compositional-bert-large-uncased',device=embedder.device); det.fit(h_ref,m_ref)
     hs=det.score_many(h_eval,desc=f'{name} original human'); ms=det.score_many(m_eval,desc=f'{name} original AI'); add('NSGK original (reference kernel)',np.asarray(hs+ms),True)

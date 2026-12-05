@@ -1,0 +1,56 @@
+{
+  "protocol": {
+    "source": "generated_run_ablation.py split",
+    "ref_ratio": 0.5,
+    "calibration": "last third of reference half",
+    "embed_model": "/home/lihe/models/Qwen2.5-0.5B",
+    "max_per_dataset": null,
+    "seed": 42
+  },
+  "results_auroc_percent": {
+    "ms_rank": {
+      "XSum|Claude": 83.20078124999999,
+      "XSum|Gemini": 67.47359375,
+      "XSum|GPT4": 84.546953125,
+      "WritingPrompts|Claude": 87.20640625,
+      "WritingPrompts|Gemini": 70.78156249999999,
+      "WritingPrompts|GPT4": 79.1271875,
+      "ArXiv|Claude": 76.13171875,
+      "ArXiv|Gemini": 77.14515624999999,
+      "ArXiv|GPT4": 91.98421875
+    },
+    "ms_vote": {
+      "XSum|Claude": 83.84578125,
+      "XSum|Gemini": 65.43828125,
+      "XSum|GPT4": 83.965703125,
+      "WritingPrompts|Claude": 85.42281249999999,
+      "WritingPrompts|Gemini": 68.338515625,
+      "WritingPrompts|GPT4": 78.994921875,
+      "ArXiv|Claude": 73.6834375,
+      "ArXiv|Gemini": 74.4390625,
+      "ArXiv|GPT4": 90.84492187500001
+    },
+    "adjacent": {
+      "XSum|Claude": 58.384375,
+      "XSum|Gemini": 60.8846875,
+      "XSum|GPT4": 70.58921875,
+      "WritingPrompts|Claude": 50.114218750000006,
+      "WritingPrompts|Gemini": 55.20921875,
+      "WritingPrompts|GPT4": 67.72125,
+      "ArXiv|Claude": 50.65078125,
+      "ArXiv|Gemini": 58.149375000000006,
+      "ArXiv|GPT4": 67.0378125
+    },
+    "length_only": {
+      "XSum|Claude": 78.3815625,
+      "XSum|Gemini": 73.53765625,
+      "XSum|GPT4": 70.628671875,
+      "WritingPrompts|Claude": 89.03015625,
+      "WritingPrompts|Gemini": 71.70695312500001,
+      "WritingPrompts|GPT4": 74.466015625,
+      "ArXiv|Claude": 72.991640625,
+      "ArXiv|Gemini": 68.38851562500001,
+      "ArXiv|GPT4": 91.131484375
+    }
+  }
+}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Bao et~al.(2024)Bao, Zhao, Teng, Yang, and Zhang}]{Fast-DetectGPT}
@@ -30,11 +30,6 @@ Hans, A.; Schwarzschild, A.; Cherepanova, V.; Kazemi, H.; Saha, A.; Goldblum, M.
 Hashimoto, T.~B.; Zhang, H.; and Liang, P. 2019.
 \newblock Unifying Human and Statistical Evaluation for Natural Language Generation.
 \newblock In \emph{Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)}, 1689--1701. Minneapolis, Minnesota: Association for Computational Linguistics.
-
-\bibitem[{Hu, Chen, and Ho(2023)}]{RADAR}
-Hu, X.; Chen, P.-Y.; and Ho, T.-Y. 2023.
-\newblock RADAR: robust AI-text detection via adversarial learning.
-\newblock In \emph{Proceedings of the 37th International Conference on Neural Information Processing Systems}, NIPS '23. Red Hook, NY, USA: Curran Associates Inc.
 
 \bibitem[{Ippolito et~al.(2020)Ippolito, Duckworth, Callison-Burch, and Eck}]{Entropy}
 Ippolito, D.; Duckworth, D.; Callison-Burch, C.; and Eck, D. 2020.

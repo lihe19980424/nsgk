@@ -19,6 +19,10 @@ data/hawt_acad_509/release/metadata.jsonl
 # Experiment caches
 outputs/revision_20261130/cache/
 outputs/**/cache/
+outputs/controlled_ablation_extra_cache.pkl
+
+# Local handoff notes and backups
+backups/
 
 # LaTeX build products
 *.aux

@@ -2,7 +2,6 @@
   "ArXiv|Claude": {
     "ms_rank": 0.81,
     "ms_vote": 0.802,
-    "ms_logistic": 0.851,
     "nsgk_kernel": 0.725,
     "pooled_knn": 0.986,
     "pooled_svm": 0.994,
@@ -12,7 +11,6 @@
   "ArXiv|GPT4": {
     "ms_rank": 0.897,
     "ms_vote": 0.891,
-    "ms_logistic": 0.87,
     "nsgk_kernel": 0.858,
     "pooled_knn": 0.988,
     "pooled_svm": 0.993,
@@ -22,7 +20,6 @@
   "ArXiv|Gemini": {
     "ms_rank": 0.752,
     "ms_vote": 0.73,
-    "ms_logistic": 0.823,
     "nsgk_kernel": 0.698,
     "pooled_knn": 0.949,
     "pooled_svm": 0.973,
@@ -32,7 +29,6 @@
   "WritingPrompts|Claude": {
     "ms_rank": 0.913,
     "ms_vote": 0.894,
-    "ms_logistic": 0.897,
     "nsgk_kernel": 0.888,
     "pooled_knn": 0.951,
     "pooled_svm": 0.977,
@@ -42,7 +38,6 @@
   "WritingPrompts|GPT4": {
     "ms_rank": 0.848,
     "ms_vote": 0.87,
-    "ms_logistic": 0.868,
     "nsgk_kernel": 0.747,
     "pooled_knn": 0.96,
     "pooled_svm": 0.983,
@@ -52,7 +47,6 @@
   "WritingPrompts|Gemini": {
     "ms_rank": 0.758,
     "ms_vote": 0.744,
-    "ms_logistic": 0.753,
     "nsgk_kernel": 0.705,
     "pooled_knn": 0.962,
     "pooled_svm": 0.979,
@@ -62,7 +56,6 @@
   "XSum|Claude": {
     "ms_rank": 0.854,
     "ms_vote": 0.859,
-    "ms_logistic": 0.852,
     "nsgk_kernel": 0.822,
     "pooled_knn": 0.889,
     "pooled_svm": 0.986,
@@ -72,7 +65,6 @@
   "XSum|GPT4": {
     "ms_rank": 0.781,
     "ms_vote": 0.78,
-    "ms_logistic": 0.852,
     "nsgk_kernel": 0.776,
     "pooled_knn": 0.958,
     "pooled_svm": 0.989,
@@ -82,7 +74,6 @@
   "XSum|Gemini": {
     "ms_rank": 0.703,
     "ms_vote": 0.674,
-    "ms_logistic": 0.705,
     "nsgk_kernel": 0.674,
     "pooled_knn": 0.924,
     "pooled_svm": 0.991,
